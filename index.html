@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.S Nails — Салон красоты на Савёловской</title>
+  <title>A.S Nails — Яркий салон красоты на Савёловской</title>
   <style>
     :root {
-      --bg: #0f0f11;
-      --surface: #18181c;
-      --surface-light: #222228;
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --accent: #e8b4bc;
-      --accent-dark: #c98f99;
-      --border: #2c2c34;
+      --bg: #0b0914;
+      --surface: rgba(24, 20, 40, 0.88);
+      --surface-light: rgba(38, 31, 64, 0.9);
+      --text: #ffffff;
+      --muted: #c4bddf;
+      --pink: #ff4fa3;
+      --coral: #ff7a59;
+      --violet: #9d5cff;
+      --cyan: #38e8ff;
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -28,13 +30,18 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 79, 163, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(56, 232, 255, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 65%, rgba(157, 92, 255, 0.24), transparent 48%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
     }
 
     .container {
-      width: min(1100px, 92%);
+      width: min(1120px, 92%);
       margin: 0 auto;
     }
 
@@ -42,8 +49,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 15, 17, 0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(11, 9, 20, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -56,140 +63,158 @@
     }
 
     .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       color: var(--text);
       text-decoration: none;
     }
 
     .logo span {
-      color: var(--accent);
+      background: linear-gradient(90deg, var(--pink), var(--coral), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
+      padding: 12px 22px;
       border-radius: 999px;
-      background: var(--accent);
-      color: #121214;
-      font-weight: 600;
+      background: linear-gradient(135deg, var(--pink), var(--coral));
+      color: #ffffff;
+      font-weight: 700;
       font-size: 0.95rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 8px 24px rgba(255, 79, 163, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
     .btn:hover {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px rgba(255, 122, 89, 0.45);
     }
 
     .btn-outline {
-      background: transparent;
+      background: linear-gradient(135deg, rgba(157, 92, 255, 0.22), rgba(56, 232, 255, 0.16));
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      box-shadow: 0 6px 20px rgba(56, 232, 255, 0.15);
     }
 
     .btn-outline:hover {
-      background: var(--surface-light);
+      background: linear-gradient(135deg, rgba(157, 92, 255, 0.35), rgba(56, 232, 255, 0.28));
+      box-shadow: 0 10px 24px rgba(56, 232, 255, 0.28);
     }
 
     .hero {
-      padding: 72px 0 56px;
+      padding: 76px 0 58px;
       text-align: center;
     }
 
     .badge {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(232, 180, 188, 0.14);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
+      background: linear-gradient(90deg, rgba(255, 79, 163, 0.22), rgba(56, 232, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--cyan);
+      font-size: 0.86rem;
+      font-weight: 700;
       margin-bottom: 20px;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
+      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      background: linear-gradient(95deg, #ffffff 10%, #ff9ed2 45%, #7cf4ff 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 28px;
-      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 30px;
+      font-size: 1.06rem;
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .section {
-      padding: 56px 0;
+      padding: 58px 0;
     }
 
     .section-title {
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       margin-bottom: 8px;
     }
 
     .section-sub {
       color: var(--muted);
       margin-bottom: 24px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 26px;
     }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--accent);
-      color: #121214;
-      border-color: var(--accent);
-      font-weight: 600;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(157, 92, 255, 0.35);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 79, 163, 0.55);
+      box-shadow: 0 14px 30px rgba(255, 79, 163, 0.16);
     }
 
     .card-top {
@@ -200,50 +225,53 @@
     }
 
     .card h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       margin-bottom: 6px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .price {
-      font-weight: 700;
-      color: var(--accent);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff7ac6, #38e8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       white-space: nowrap;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .booking-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 30px;
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
     }
 
     form {
       display: grid;
-      gap: 14px;
+      gap: 15px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -254,26 +282,35 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: #120f21;
       color: var(--text);
       font-size: 0.95rem;
     }
 
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.18);
+    }
+
     .summary {
-      background: var(--surface-light);
-      border-radius: 14px;
-      padding: 20px;
+      background: linear-gradient(160deg, rgba(255, 79, 163, 0.16), rgba(157, 92, 255, 0.16), rgba(56, 232, 255, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
     .summary-item {
       display: flex;
       justify-content: space-between;
-      font-size: 0.92rem;
-      margin-bottom: 8px;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      gap: 12px;
     }
 
     .summary-item span:first-child {
@@ -285,16 +322,18 @@
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(74, 222, 128, 0.12);
-      color: #86efac;
+      background: rgba(56, 232, 255, 0.14);
+      border: 1px solid rgba(56, 232, 255, 0.4);
+      color: #8cf3ff;
       font-size: 0.9rem;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0;
+      padding: 34px 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      background: rgba(11, 9, 20, 0.75);
     }
 
     .footer-inner {
@@ -305,13 +344,15 @@
     }
 
     .footer-inner a {
-      color: var(--accent);
+      color: var(--cyan);
       text-decoration: none;
+      font-weight: 600;
     }
 
     @media (max-width: 768px) {
       .booking-box {
         grid-template-columns: 1fr;
+        padding: 22px;
       }
     }
   </style>
@@ -326,7 +367,7 @@
 
   <main>
     <section class="hero container">
-      <div class="badge">Скидка 10% на первый визит</div>
+      <div class="badge">✨ Скидка 10% на первый визит</div>
       <h1>Салон красоты A.S Nails на Савёловской</h1>
       <p>Стрижки, окрашивания, маникюр, педикюр, брови и макияж. Москва, ул. Бутырская, д. 6.</p>
       <div class="hero-actions">
@@ -437,7 +478,7 @@
           </div>
           <div class="card-footer">
             <span>${s.time}</span>
-            <button class="btn" style="padding: 7px 14px; font-size: 0.85rem;" onclick="chooseService(${s.id})">Выбрать</button>
+            <button class="btn" style="padding: 8px 15px; font-size: 0.85rem;" onclick="chooseService(${s.id})">Выбрать</button>
           </div>
         `;
         grid.appendChild(card);
