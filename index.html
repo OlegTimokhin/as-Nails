@@ -3,55 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.S Nails — Яркий салон красоты на Савёловской</title>
+  <title>A.S Nails — Beauty Salon · Москва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0914;
-      --surface: rgba(24, 20, 40, 0.88);
-      --surface-light: rgba(38, 31, 64, 0.9);
-      --text: #ffffff;
-      --muted: #c4bddf;
-      --pink: #ff4fa3;
-      --coral: #ff7a59;
-      --violet: #9d5cff;
-      --cyan: #38e8ff;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #f6f3ee;
+      --paper: #fbf9f6;
+      --ink: #1b1917;
+      --muted: #665f57;
+      --accent: #c99468;
+      --accent-soft: #efe4d8;
+      --line: rgba(27, 25, 23, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 79, 163, 0.28), transparent 40%),
-        radial-gradient(circle at 88% 15%, rgba(56, 232, 255, 0.22), transparent 38%),
-        radial-gradient(circle at 50% 65%, rgba(157, 92, 255, 0.24), transparent 48%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
     }
 
-    .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
-    }
+    .container { width: min(1040px, 92%); margin: 0 auto; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 9, 20, 0.82);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(246, 243, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
     .nav {
@@ -62,468 +47,360 @@
       gap: 12px;
     }
 
-    .logo {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--text);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
+      color: var(--ink);
     }
 
-    .logo span {
-      background: linear-gradient(90deg, var(--pink), var(--coral), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
     }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
+      padding: 13px 24px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--pink), var(--coral));
-      color: #ffffff;
-      font-weight: 700;
+      font-weight: 500;
       font-size: 0.95rem;
       text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 79, 163, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 12px 28px rgba(255, 122, 89, 0.45);
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-light { background: var(--paper); color: var(--ink); border-color: var(--line); }
+
+    .burger {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.15rem;
+      cursor: pointer;
     }
 
-    .btn-outline {
-      background: linear-gradient(135deg, rgba(157, 92, 255, 0.22), rgba(56, 232, 255, 0.16));
-      color: var(--text);
-      border: 1px solid rgba(56, 232, 255, 0.45);
-      box-shadow: 0 6px 20px rgba(56, 232, 255, 0.15);
-    }
+    .hero { padding: 36px 0 32px; }
 
-    .btn-outline:hover {
-      background: linear-gradient(135deg, rgba(157, 92, 255, 0.35), rgba(56, 232, 255, 0.28));
-      box-shadow: 0 10px 24px rgba(56, 232, 255, 0.28);
-    }
-
-    .hero {
-      padding: 76px 0 58px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 7px 16px;
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 79, 163, 0.22), rgba(56, 232, 255, 0.22));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--cyan);
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .loc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     h1 {
-      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
-      line-height: 1.12;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.04;
       margin-bottom: 18px;
-      background: linear-gradient(95deg, #ffffff 10%, #ff9ed2 45%, #7cf4ff 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      max-width: 16ch;
     }
 
-    .hero p {
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-copy {
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 30px;
-      font-size: 1.06rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .section {
-      padding: 58px 0;
-    }
-
-    .section-title {
-      font-size: 1.9rem;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--muted);
+      max-width: 540px;
+      font-size: 1.04rem;
       margin-bottom: 24px;
-      font-size: 0.96rem;
     }
 
-    .filters {
+    .promo-card {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .filter-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: linear-gradient(135deg, var(--pink), var(--violet));
-      color: #ffffff;
-      border-color: transparent;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(157, 92, 255, 0.35);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 79, 163, 0.55);
-      box-shadow: 0 14px 30px rgba(255, 79, 163, 0.16);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .price {
-      font-weight: 800;
-      background: linear-gradient(135deg, #ff7ac6, #38e8ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      white-space: nowrap;
-      font-size: 1.05rem;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      max-width: 540px;
+      margin-bottom: 24px;
     }
 
-    .booking-box {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    form {
-      display: grid;
-      gap: 15px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    input,
-    select {
-      width: 100%;
+    .promo-badge {
+      flex: 0 0 auto;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #120f21;
-      color: var(--text);
+      background: var(--accent-soft);
+      color: #8f5e36;
+      font-weight: 600;
       font-size: 0.95rem;
     }
 
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.18);
+    .promo-card strong { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+    .promo-card span { color: var(--muted); font-size: 0.88rem; }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+      margin-bottom: 36px;
     }
 
-    .summary {
-      background: linear-gradient(160deg, rgba(255, 79, 163, 0.16), rgba(157, 92, 255, 0.16), rgba(56, 232, 255, 0.12));
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-val {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .stat-lbl { font-size: 0.84rem; color: var(--muted); }
+
+    .section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .section h2 { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; font-weight: 500; margin-bottom: 18px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 22px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; }
+    .card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 600; white-space: nowrap; }
+
+    .form-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 560px;
+      display: grid;
+      gap: 14px;
     }
 
-    .summary-item {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.94rem;
-      margin-bottom: 10px;
-      gap: 12px;
-    }
-
-    .summary-item span:first-child {
-      color: var(--muted);
-    }
-
-    .success-msg {
-      display: none;
-      margin-top: 12px;
+    input, select {
+      width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(56, 232, 255, 0.14);
-      border: 1px solid rgba(56, 232, 255, 0.4);
-      color: #8cf3ff;
-      font-size: 0.9rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 34px 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-      background: rgba(11, 9, 20, 0.75);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-inner a {
-      color: var(--cyan);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    @media (max-width: 768px) {
-      .booking-box {
-        grid-template-columns: 1fr;
-        padding: 22px;
-      }
-    }
+    .msg { display: none; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a href="#" class="logo">A.S <span>Nails</span></a>
-      <a href="#booking" class="btn">Записаться</a>
+      <a href="#" class="brand">
+        <div class="brand-mark">A.S</div>
+        <div>
+          <div class="brand-title">A.S Nails</div>
+          <div class="brand-sub">Beauty Salon · Москва</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-dark" style="padding: 10px 18px; font-size: 0.9rem;">Записаться</a>
+        <button class="burger" type="button" aria-label="Меню" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">≡</button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero container">
-      <div class="badge">✨ Скидка 10% на первый визит</div>
-      <h1>Салон красоты A.S Nails на Савёловской</h1>
-      <p>Стрижки, окрашивания, маникюр, педикюр, брови и макияж. Москва, ул. Бутырская, д. 6.</p>
-      <div class="hero-actions">
-        <a href="#services" class="btn">Смотреть услуги и цены</a>
-        <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" class="btn btn-outline">Запись в Dikidi</a>
+      <div class="loc-pill"><span class="loc-dot"></span> Москва, м. Савёловская · ул. Бутырская, д. 6</div>
+      <h1>Искусство красоты и заботы в <em>A.S Nails</em></h1>
+      <p class="hero-copy">
+        Полный спектр бьюти-услуг в одном месте: маникюр, педикюр, стрижки, сложные окрашивания, оформление бровей и макияж. Атмосфера уюта и стерильность на каждом этапе.
+      </p>
+
+      <div class="promo-card">
+        <div class="promo-badge">-10%</div>
+        <div>
+          <strong>Скидка 10% на первый визит</strong>
+          <span>При записи на любую услугу через сайт или Dikidi</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-dark">Записаться онлайн</a>
+        <a href="#services" class="btn btn-light">Смотреть прайс и меню</a>
+      </div>
+
+      <div class="stats">
+        <div>
+          <div class="stat-val">39.6k+</div>
+          <div class="stat-lbl">подписчиков</div>
+        </div>
+        <div>
+          <div class="stat-val">Хорошее</div>
+          <div class="stat-lbl">место · Яндекс</div>
+        </div>
+        <div>
+          <div class="stat-val">5 мин</div>
+          <div class="stat-lbl">от м. Савёловская</div>
+        </div>
       </div>
     </section>
 
     <section id="services" class="section container">
-      <h2 class="section-title">Услуги и прайс</h2>
-      <p class="section-sub">Цены ориентировочные — точную стоимость мастер подтвердит перед процедурой.</p>
-
+      <h2>Прайс и услуги</h2>
       <div class="filters" id="filters">
-        <button class="filter-btn active" data-cat="all">Все</button>
-        <button class="filter-btn" data-cat="nails">Маникюр</button>
-        <button class="filter-btn" data-cat="pedicure">Педикюр</button>
-        <button class="filter-btn" data-cat="hair">Волосы</button>
-        <button class="filter-btn" data-cat="beauty">Брови и макияж</button>
+        <button class="chip active" data-cat="all">Все</button>
+        <button class="chip" data-cat="nails">Маникюр</button>
+        <button class="chip" data-cat="pedicure">Педикюр</button>
+        <button class="chip" data-cat="hair">Волосы</button>
+        <button class="chip" data-cat="beauty">Брови и макияж</button>
       </div>
-
-      <div class="grid" id="services-grid"></div>
+      <div class="grid" id="grid"></div>
     </section>
 
     <section id="booking" class="section container">
-      <h2 class="section-title">Онлайн-запись</h2>
-      <p class="section-sub">Выберите услугу и оставьте контакты — или перейдите сразу в Dikidi.</p>
-
-      <div class="booking-box">
-        <form id="booking-form">
-          <div>
-            <label for="service-select">Услуга</label>
-            <select id="service-select" required></select>
-          </div>
-          <div>
-            <label for="name">Ваше имя</label>
-            <input type="text" id="name" placeholder="Анна" required />
-          </div>
-          <div>
-            <label for="phone">Телефон</label>
-            <input type="tel" id="phone" placeholder="+7 (999) 000-00-00" required />
-          </div>
-          <div>
-            <label for="date">Желаемая дата</label>
-            <input type="date" id="date" required />
-          </div>
-          <button type="submit" class="btn">Отправить заявку</button>
-          <div class="success-msg" id="success-msg">
-            Заявка сформирована! Для мгновенного подтверждения времени также можно перейти в Dikidi.
-          </div>
-        </form>
-
-        <div class="summary">
-          <div>
-            <h3 style="margin-bottom: 14px;">Ваша запись</h3>
-            <div class="summary-item"><span>Салон:</span> <strong>A.S Nails</strong></div>
-            <div class="summary-item"><span>Адрес:</span> <strong>ул. Бутырская, д. 6</strong></div>
-            <div class="summary-item"><span>Услуга:</span> <strong id="sum-service">—</strong></div>
-            <div class="summary-item"><span>Стоимость:</span> <strong id="sum-price">—</strong></div>
-          </div>
-          <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" class="btn btn-outline">
-            Открыть онлайн-запись Dikidi
-          </a>
-        </div>
-      </div>
+      <h2>Онлайн-запись</h2>
+      <form class="form-box" id="form" action="https://formspree.io/f/ТВОЙ_КОД" method="POST">
+        <select name="service" id="service"></select>
+        <input type="text" name="name" placeholder="Ваше имя" required />
+        <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required />
+        <input type="date" name="date" required />
+        <button type="submit" class="btn btn-dark">Отправить заявку</button>
+        <div class="msg" id="msg">Заявка отправлена. Мы свяжемся с вами для подтверждения времени.</div>
+      </form>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>© A.S Nails · Москва, ул. Бутырская, д. 6 (м. Савёловская)</div>
-      <div>
-        Телефон: <a href="tel:+79269909109">+7 (926) 990-91-09</a> ·
-        Instagram: <a href="https://instagram.com/a.s__nails" target="_blank" rel="noopener">@a.s__nails</a>
-      </div>
-    </div>
-  </footer>
-
   <script>
     const services = [
-      { id: 1, cat: "nails", name: "Маникюр с покрытием гель-лак", desc: "Снятие, комбинированный маникюр, выравнивание и покрытие.", time: "90 мин", price: "2 200 ₽" },
-      { id: 2, cat: "nails", name: "Наращивание ногтей", desc: "Моделирование формы, укрепление и однотонное покрытие.", time: "150 мин", price: "3 800 ₽" },
-      { id: 3, cat: "nails", name: "Френч / дизайн ногтей", desc: "Классический френч, втирка, блёстки или авторский дизайн.", time: "30 мин", price: "от 500 ₽" },
-      { id: 4, cat: "pedicure", name: "Смарт-педикюр с покрытием", desc: "Обработка стопы и пальчиков, стойкое покрытие гель-лак.", time: "90 мин", price: "2 800 ₽" },
-      { id: 5, cat: "hair", name: "Женская стрижка + укладка", desc: "Мытьё головы, стрижка по форме и лёгкая укладка.", time: "60 мин", price: "2 500 ₽" },
-      { id: 6, cat: "hair", name: "Сложное окрашивание волос", desc: "Airtouch, балаяж или мелирование с уходом.", time: "180 мин", price: "от 7 500 ₽" },
-      { id: 7, cat: "beauty", name: "Архитектура и окрашивание бровей", desc: "Коррекция воском/пинцетом и окрашивание хной или краской.", time: "45 мин", price: "1 500 ₽" },
-      { id: 8, cat: "beauty", name: "Вечерний макияж", desc: "Стойкий образ для мероприятия или фотосессии.", time: "60 мин", price: "3 500 ₽" }
+      { cat: "nails", name: "Маникюр с покрытием гель-лак", desc: "Комбинированный маникюр, выравнивание и покрытие.", price: "2 200 ₽" },
+      { cat: "nails", name: "Наращивание ногтей", desc: "Моделирование формы и укрепление.", price: "3 800 ₽" },
+      { cat: "pedicure", name: "Смарт-педикюр с покрытием", desc: "Обработка стопы и стойкое покрытие.", price: "2 800 ₽" },
+      { cat: "hair", name: "Женская стрижка + укладка", desc: "Мытьё, стрижка по форме и укладка.", price: "2 500 ₽" },
+      { cat: "beauty", name: "Архитектура и окрашивание бровей", desc: "Коррекция и окрашивание.", price: "1 500 ₽" }
     ];
 
-    const grid = document.getElementById("services-grid");
-    const select = document.getElementById("service-select");
-    const sumService = document.getElementById("sum-service");
-    const sumPrice = document.getElementById("sum-price");
+    const grid = document.getElementById("grid");
+    const select = document.getElementById("service");
 
-    function renderServices(filter = "all") {
+    function render(cat = "all") {
       grid.innerHTML = "";
-      const list = filter === "all" ? services : services.filter(s => s.cat === filter);
-      list.forEach(s => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <h3>${s.name}</h3>
-              <div class="price">${s.price}</div>
-            </div>
-            <p>${s.desc}</p>
+      const items = cat === "all" ? services : services.filter(s => s.cat === cat);
+      items.forEach(s => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `
+          <div class="card-top">
+            <div><h3>${s.name}</h3><p>${s.desc}</p></div>
+            <div class="price">${s.price}</div>
           </div>
-          <div class="card-footer">
-            <span>${s.time}</span>
-            <button class="btn" style="padding: 8px 15px; font-size: 0.85rem;" onclick="chooseService(${s.id})">Выбрать</button>
-          </div>
+          <button type="button" class="btn btn-light" style="padding:9px 14px;font-size:0.86rem;" onclick="pick('${s.name}')">Выбрать</button>
         `;
-        grid.appendChild(card);
+        grid.appendChild(el);
       });
     }
 
-    function populateSelect() {
-      select.innerHTML = "";
-      services.forEach(s => {
-        const opt = document.createElement("option");
-        opt.value = s.id;
-        opt.textContent = `${s.name} — ${s.price}`;
-        select.appendChild(opt);
-      });
-      updateSummary();
-    }
+    services.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s.name;
+      opt.textContent = `${s.name} — ${s.price}`;
+      select.appendChild(opt);
+    });
 
-    function updateSummary() {
-      const current = services.find(s => s.id === Number(select.value)) || services[0];
-      sumService.textContent = current.name;
-      sumPrice.textContent = current.price;
-    }
-
-    window.chooseService = function(id) {
-      select.value = id;
-      updateSummary();
+    window.pick = name => {
+      select.value = name;
       document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
     };
 
-    document.getElementById("filters").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("filters").addEventListener("click", e => {
+      if (!e.target.classList.contains("chip")) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       e.target.classList.add("active");
-      renderServices(e.target.dataset.cat);
+      render(e.target.dataset.cat);
     });
 
-    select.addEventListener("change", updateSummary);
-
-    document.getElementById("booking-form").addEventListener("submit", (e) => {
+    document.getElementById("form").addEventListener("submit", async e => {
+      const action = e.target.getAttribute("action");
+      if (action.includes("ТВОЙ_КОД")) {
+        e.preventDefault();
+        document.getElementById("msg").style.display = "block";
+        return;
+      }
       e.preventDefault();
-      document.getElementById("success-msg").style.display = "block";
+      const res = await fetch(action, { method: "POST", body: new FormData(e.target), headers: { Accept: "application/json" } });
+      if (res.ok) {
+        e.target.reset();
+        document.getElementById("msg").style.display = "block";
+      }
     });
 
-    renderServices();
-    populateSelect();
+    render();
   </script>
 </body>
 </html>
