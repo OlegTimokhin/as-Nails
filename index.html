@@ -6,16 +6,16 @@
   <title>A.S Nails — Beauty Salon · Москва</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f3ee;
-      --paper: #fbf9f6;
-      --ink: #1b1917;
-      --muted: #665f57;
-      --accent: #c99468;
-      --accent-soft: #efe4d8;
-      --line: rgba(27, 25, 23, 0.12);
+      --bg: #f7f3ed;
+      --paper: #fcfaf7;
+      --ink: #1e1b18;
+      --muted: #6e655c;
+      --accent: #b88b67;
+      --accent-soft: #e9d9c8;
+      --line: rgba(30, 27, 24, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,6 +26,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container { width: min(1040px, 92%); margin: 0 auto; }
@@ -33,8 +34,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(246, 243, 238, 0.92);
+      z-index: 30;
+      background: rgba(247, 243, 237, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -44,7 +45,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -64,15 +65,17 @@
       display: grid;
       place-items: center;
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       line-height: 1;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: 0.01em;
     }
 
     .brand-sub {
@@ -81,26 +84,32 @@
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 3px;
+      line-height: 1.25;
     }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 24px;
+      padding: 14px 26px;
       border-radius: 999px;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-dark { background: var(--ink); color: #fff; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-dark { background: var(--ink); color: #ffffff; }
     .btn-light { background: var(--paper); color: var(--ink); border-color: var(--line); }
 
     .burger {
@@ -110,106 +119,160 @@
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
-      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
       cursor: pointer;
+      font-size: 1.2rem;
     }
 
-    .hero { padding: 36px 0 32px; }
+    .hero {
+      padding: 34px 0 36px;
+    }
 
     .loc-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
+      gap: 9px;
+      padding: 9px 18px;
       border-radius: 999px;
       background: var(--paper);
       border: 1px solid var(--line);
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .loc-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
+      flex-shrink: 0;
     }
 
     h1 {
       font-family: "Cormorant Garamond", serif;
       font-weight: 500;
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      line-height: 1.04;
-      margin-bottom: 18px;
-      max-width: 16ch;
+      font-size: clamp(2.55rem, 8.4vw, 4.15rem);
+      line-height: 1.03;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
     }
 
-    h1 em { font-style: italic; color: var(--accent); }
+    h1 em {
+      font-style: italic;
+      color: #8f7257;
+      font-weight: 500;
+    }
 
     .hero-copy {
       color: var(--muted);
-      max-width: 540px;
-      font-size: 1.04rem;
-      margin-bottom: 24px;
+      max-width: 560px;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      margin-bottom: 26px;
     }
 
     .promo-card {
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 16px 18px;
+      padding: 18px;
       border-radius: 18px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      max-width: 540px;
-      margin-bottom: 24px;
+      background: #f0e8df;
+      border: 1px solid rgba(184, 139, 103, 0.25);
+      max-width: 560px;
+      margin-bottom: 26px;
     }
 
     .promo-badge {
       flex: 0 0 auto;
-      padding: 12px 14px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
-      background: var(--accent-soft);
-      color: #8f5e36;
+      background: #c7a282;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
-    .promo-card strong { display: block; font-size: 0.98rem; margin-bottom: 2px; }
-    .promo-card span { color: var(--muted); font-size: 0.88rem; }
+    .promo-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .promo-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
 
     .hero-cta {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 12px;
-      max-width: 340px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta .btn {
+      min-width: 245px;
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      padding-top: 22px;
+      gap: 16px;
+      padding-top: 24px;
       border-top: 1px solid var(--line);
     }
 
     .stat-val {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.85rem;
-      font-weight: 600;
+      font-size: clamp(1.55rem, 4.8vw, 2.1rem);
+      font-weight: 500;
       line-height: 1.1;
+      color: var(--ink);
     }
 
-    .stat-lbl { font-size: 0.84rem; color: var(--muted); }
+    .stat-lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
-    .section { padding: 48px 0; border-top: 1px solid var(--line); }
-    .section h2 { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; font-weight: 500; margin-bottom: 18px; }
+    .section {
+      padding: 52px 0;
+      border-top: 1px solid var(--line);
+    }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .section h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
     .chip {
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--paper);
@@ -217,32 +280,56 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .chip.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
     .card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
-    .card-top { display: flex; justify-content: space-between; gap: 12px; }
-    .card h3 { font-size: 1rem; margin-bottom: 4px; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
-    .price { font-weight: 600; white-space: nowrap; }
 
-    .form-box {
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card h3 { font-size: 1rem; margin-bottom: 4px; font-weight: 600; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 600; white-space: nowrap; font-size: 0.98rem; }
+
+    .booking-box {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
-      max-width: 560px;
-      display: grid;
-      gap: 14px;
+      max-width: 580px;
+    }
+
+    form { display: grid; gap: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
     input, select {
@@ -250,12 +337,37 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: #ffffff;
       color: var(--ink);
       font-size: 0.95rem;
     }
 
-    .msg { display: none; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 0.9rem; }
+    .success-msg {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 36px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 420px) {
+      .brand-sub { max-width: 130px; }
+      .nav-actions .btn-dark { padding: 10px 16px; font-size: 0.88rem; }
+    }
   </style>
 </head>
 <body>
@@ -269,7 +381,7 @@
         </div>
       </a>
       <div class="nav-actions">
-        <a href="#booking" class="btn btn-dark" style="padding: 10px 18px; font-size: 0.9rem;">Записаться</a>
+        <a href="#booking" class="btn btn-dark" style="padding: 11px 20px; font-size: 0.9rem;">Записаться</a>
         <button class="burger" type="button" aria-label="Меню" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">≡</button>
       </div>
     </div>
@@ -313,7 +425,9 @@
     </section>
 
     <section id="services" class="section container">
-      <h2>Прайс и услуги</h2>
+      <h2>Прайс и меню</h2>
+      <p class="section-sub">Цены ориентировочные — точную стоимость мастер подтвердит перед процедурой.</p>
+
       <div class="filters" id="filters">
         <button class="chip active" data-cat="all">Все</button>
         <button class="chip" data-cat="nails">Маникюр</button>
@@ -321,48 +435,79 @@
         <button class="chip" data-cat="hair">Волосы</button>
         <button class="chip" data-cat="beauty">Брови и макияж</button>
       </div>
-      <div class="grid" id="grid"></div>
+
+      <div class="grid" id="services-grid"></div>
     </section>
 
     <section id="booking" class="section container">
       <h2>Онлайн-запись</h2>
-      <form class="form-box" id="form" action="https://formspree.io/f/ТВОЙ_КОД" method="POST">
-        <select name="service" id="service"></select>
-        <input type="text" name="name" placeholder="Ваше имя" required />
-        <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required />
-        <input type="date" name="date" required />
-        <button type="submit" class="btn btn-dark">Отправить заявку</button>
-        <div class="msg" id="msg">Заявка отправлена. Мы свяжемся с вами для подтверждения времени.</div>
-      </form>
+      <p class="section-sub">Оставьте заявку на сайте или запишитесь мгновенно через Dikidi.</p>
+
+      <div class="booking-box">
+        <form id="booking-form" action="https://formspree.io/f/ТВОЙ_КОД" method="POST">
+          <div>
+            <label for="service-select">Услуга</label>
+            <select id="service-select" name="service" required></select>
+          </div>
+          <div>
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Анна" required />
+          </div>
+          <div>
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required />
+          </div>
+          <div>
+            <label for="date">Желаемая дата</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <button type="submit" class="btn btn-dark">Отправить заявку</button>
+          <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" class="btn btn-light">Записаться в Dikidi</a>
+          <div class="success-msg" id="success-msg">
+            Заявка отправлена! Мы скоро свяжемся с вами, чтобы подтвердить время.
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
+  <footer>
+    <div class="container">
+      © A.S Nails · Москва, ул. Бутырская, д. 6 ·
+      <a href="tel:+79269909109">+7 (926) 990-91-09</a> ·
+      <a href="https://instagram.com/a.s__nails" target="_blank" rel="noopener">@a.s__nails</a>
+    </div>
+  </footer>
+
   <script>
     const services = [
-      { cat: "nails", name: "Маникюр с покрытием гель-лак", desc: "Комбинированный маникюр, выравнивание и покрытие.", price: "2 200 ₽" },
-      { cat: "nails", name: "Наращивание ногтей", desc: "Моделирование формы и укрепление.", price: "3 800 ₽" },
-      { cat: "pedicure", name: "Смарт-педикюр с покрытием", desc: "Обработка стопы и стойкое покрытие.", price: "2 800 ₽" },
-      { cat: "hair", name: "Женская стрижка + укладка", desc: "Мытьё, стрижка по форме и укладка.", price: "2 500 ₽" },
-      { cat: "beauty", name: "Архитектура и окрашивание бровей", desc: "Коррекция и окрашивание.", price: "1 500 ₽" }
+      { cat: "nails", name: "Маникюр с покрытием гель-лак", desc: "Снятие, комбинированный маникюр, выравнивание и покрытие.", price: "2 200 ₽" },
+      { cat: "nails", name: "Наращивание ногтей", desc: "Моделирование формы, укрепление и однотонное покрытие.", price: "3 800 ₽" },
+      { cat: "nails", name: "Френч / дизайн ногтей", desc: "Классический френч, втирка, блёстки или дизайн.", price: "от 500 ₽" },
+      { cat: "pedicure", name: "Смарт-педикюр с покрытием", desc: "Обработка стопы и пальчиков, стойкое покрытие.", price: "2 800 ₽" },
+      { cat: "hair", name: "Женская стрижка + укладка", desc: "Мытьё головы, стрижка по форме и укладка.", price: "2 500 ₽" },
+      { cat: "hair", name: "Сложное окрашивание волос", desc: "Airtouch, балаяж или мелирование с уходом.", price: "от 7 500 ₽" },
+      { cat: "beauty", name: "Архитектура и окрашивание бровей", desc: "Коррекция воском/пинцетом и окрашивание.", price: "1 500 ₽" },
+      { cat: "beauty", name: "Вечерний макияж", desc: "Стойкий образ для мероприятия или фотосессии.", price: "3 500 ₽" }
     ];
 
-    const grid = document.getElementById("grid");
-    const select = document.getElementById("service");
+    const grid = document.getElementById("services-grid");
+    const select = document.getElementById("service-select");
 
-    function render(cat = "all") {
+    function render(filter = "all") {
       grid.innerHTML = "";
-      const items = cat === "all" ? services : services.filter(s => s.cat === cat);
-      items.forEach(s => {
-        const el = document.createElement("div");
-        el.className = "card";
-        el.innerHTML = `
+      const list = filter === "all" ? services : services.filter(s => s.cat === filter);
+      list.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
           <div class="card-top">
             <div><h3>${s.name}</h3><p>${s.desc}</p></div>
             <div class="price">${s.price}</div>
           </div>
-          <button type="button" class="btn btn-light" style="padding:9px 14px;font-size:0.86rem;" onclick="pick('${s.name}')">Выбрать</button>
+          <button type="button" class="btn btn-light" style="padding:10px 16px;font-size:0.86rem;" onclick="pickService('${s.name}')">Выбрать</button>
         `;
-        grid.appendChild(el);
+        grid.appendChild(card);
       });
     }
 
@@ -373,7 +518,7 @@
       select.appendChild(opt);
     });
 
-    window.pick = name => {
+    window.pickService = name => {
       select.value = name;
       document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
     };
@@ -385,18 +530,21 @@
       render(e.target.dataset.cat);
     });
 
-    document.getElementById("form").addEventListener("submit", async e => {
+    document.getElementById("booking-form").addEventListener("submit", async e => {
       const action = e.target.getAttribute("action");
+      e.preventDefault();
       if (action.includes("ТВОЙ_КОД")) {
-        e.preventDefault();
-        document.getElementById("msg").style.display = "block";
+        document.getElementById("success-msg").style.display = "block";
         return;
       }
-      e.preventDefault();
-      const res = await fetch(action, { method: "POST", body: new FormData(e.target), headers: { Accept: "application/json" } });
+      const res = await fetch(action, {
+        method: "POST",
+        body: new FormData(e.target),
+        headers: { Accept: "application/json" }
+      });
       if (res.ok) {
         e.target.reset();
-        document.getElementById("msg").style.display = "block";
+        document.getElementById("success-msg").style.display = "block";
       }
     });
 
