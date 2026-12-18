@@ -9,13 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f3ed;
+      --bg: #f6f3ee;
       --paper: #fcfaf7;
       --ink: #1e1b18;
-      --muted: #6e655c;
+      --muted: #6c635a;
       --accent: #b88b67;
-      --accent-soft: #e9d9c8;
+      --accent-dark: #9c7250;
+      --accent-soft: #efe5d9;
       --line: rgba(30, 27, 24, 0.12);
+      --dark-footer: #181614;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,8 +36,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(247, 243, 237, 0.94);
+      z-index: 40;
+      background: rgba(246, 243, 238, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -44,42 +46,41 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 12px 0;
       gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       color: var(--ink);
     }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--paper);
       display: grid;
       place-items: center;
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 600;
       flex-shrink: 0;
     }
 
     .brand-title {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       line-height: 1;
       font-weight: 500;
-      letter-spacing: 0.01em;
     }
 
     .brand-sub {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
@@ -87,30 +88,27 @@
       line-height: 1.25;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 26px;
+      gap: 6px;
+      padding: 13px 22px;
       border-radius: 999px;
       font-weight: 500;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
-    .btn-dark { background: var(--ink); color: #ffffff; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.93; }
+    .btn-dark { background: var(--ink); color: #fff; }
     .btn-light { background: var(--paper); color: var(--ink); border-color: var(--line); }
+    .btn-accent { background: var(--accent); color: #fff; }
 
     .burger {
       width: 42px;
@@ -125,64 +123,79 @@
       font-size: 1.2rem;
     }
 
-    .hero {
-      padding: 34px 0 36px;
+    .drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding: 16px 0 22px;
     }
+    .drawer.open { display: block; }
+    .drawer-links { display: grid; gap: 12px; }
+    .drawer-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 1.02rem;
+      padding: 6px 0;
+    }
+    .drawer-phone {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .hero { padding: 30px 0 28px; }
 
     .loc-pill {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: var(--paper);
       border: 1px solid var(--line);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
     .loc-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      flex-shrink: 0;
     }
 
     h1 {
       font-family: "Cormorant Garamond", serif;
       font-weight: 500;
-      font-size: clamp(2.55rem, 8.4vw, 4.15rem);
-      line-height: 1.03;
-      margin-bottom: 22px;
-      letter-spacing: -0.01em;
+      font-size: clamp(2.5rem, 8.2vw, 4rem);
+      line-height: 1.04;
+      margin-bottom: 18px;
     }
 
-    h1 em {
-      font-style: italic;
-      color: #8f7257;
-      font-weight: 500;
-    }
+    h1 em { font-style: italic; color: #8c6f55; font-weight: 500; }
 
     .hero-copy {
       color: var(--muted);
       max-width: 560px;
-      font-size: 1.08rem;
-      line-height: 1.55;
-      margin-bottom: 26px;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
     }
 
     .promo-card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 18px;
+      gap: 15px;
+      padding: 16px;
       border-radius: 18px;
-      background: #f0e8df;
+      background: #efe7de;
       border: 1px solid rgba(184, 139, 103, 0.25);
       max-width: 560px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
     .promo-badge {
@@ -191,88 +204,143 @@
       height: 54px;
       border-radius: 12px;
       background: #c7a282;
-      color: #ffffff;
+      color: #fff;
       display: grid;
       place-items: center;
       font-weight: 600;
       font-size: 0.92rem;
     }
 
-    .promo-card strong {
-      display: block;
-      font-size: 1rem;
-      margin-bottom: 3px;
-      color: var(--ink);
-    }
-
-    .promo-card span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.35;
-    }
+    .promo-card strong { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+    .promo-card span { display: block; color: var(--muted); font-size: 0.86rem; }
 
     .hero-cta {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 40px;
+      gap: 11px;
+      margin-bottom: 30px;
     }
-
-    .hero-cta .btn {
-      min-width: 245px;
-    }
+    .hero-cta .btn { min-width: 240px; }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 24px;
+      gap: 14px;
+      padding: 20px 0 26px;
       border-top: 1px solid var(--line);
     }
 
     .stat-val {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.55rem, 4.8vw, 2.1rem);
+      font-size: clamp(1.5rem, 4.7vw, 2.05rem);
       font-weight: 500;
       line-height: 1.1;
+    }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+
+    .photo-showcase {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #dfd4e3, #cbbcd1);
+      aspect-ratio: 4 / 5;
+      max-height: 560px;
+      margin-bottom: 14px;
+    }
+
+    .photo-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.08) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+      color: #fff;
+    }
+
+    .photo-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 8px;
+    }
+
+    .photo-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.1rem;
+      line-height: 1.08;
+      font-weight: 500;
+    }
+
+    .dikidi-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      text-decoration: none;
       color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .dikidi-strip strong { display: block; font-size: 0.96rem; }
+    .dikidi-strip span { display: block; font-size: 0.84rem; color: var(--muted); }
+    .dikidi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
-    .stat-lbl {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 3px;
+    .section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
     }
-
-    .section {
-      padding: 52px 0;
-      border-top: 1px solid var(--line);
-    }
-
     .section h2 {
       font-family: "Cormorant Garamond", serif;
       font-size: 2.3rem;
       font-weight: 500;
+      line-height: 1.08;
       margin-bottom: 10px;
     }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 22px;
-      font-size: 0.96rem;
-    }
+    .section-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; }
 
     .filters {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
     }
+    .filters::-webkit-scrollbar { display: none; }
 
     .chip {
-      padding: 9px 16px;
+      flex: 0 0 auto;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--paper);
@@ -280,93 +348,225 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .chip.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .card h3 { font-size: 1rem; margin-bottom: 4px; font-weight: 600; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
-    .price { font-weight: 600; white-space: nowrap; font-size: 0.98rem; }
-
-    .booking-box {
+    .menu-list { display: grid; gap: 14px; }
+    .menu-card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 24px;
-      max-width: 580px;
+      padding: 22px;
     }
-
-    form { display: grid; gap: 14px; }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
+    .menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cat-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+    .duration { font-size: 0.85rem; color: var(--muted); }
+    .menu-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .menu-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+    .menu-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .price-lbl {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 5px;
+      display: block;
     }
+    .price-val { font-size: 1.25rem; font-weight: 600; }
 
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+    .promo-list { display: grid; gap: 14px; }
+    .promo-box {
+      background: var(--paper);
       border: 1px solid var(--line);
-      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .promo-box.featured {
+      background: #23201d;
+      color: #fff;
+      border-color: #23201d;
+    }
+    .promo-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(184, 139, 103, 0.22);
+      color: #e6c6a8;
+      margin-bottom: 14px;
+    }
+    .promo-box:not(.featured) .promo-tag {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .promo-box h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .promo-box p { font-size: 0.93rem; opacity: 0.85; margin-bottom: 18px; }
+    .promo-box.featured .btn { background: var(--accent); color: #fff; width: 100%; }
+    .promo-box:not(.featured) .btn { width: 100%; }
+
+    .reasons { display: grid; gap: 12px; margin-bottom: 18px; }
+    .reason {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .reason-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .reason strong { display: block; font-size: 0.98rem; margin-bottom: 3px; }
+    .reason span { display: block; font-size: 0.88rem; color: var(--muted); }
+
+    .booking-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+    }
+    .booking-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .form-grid { display: grid; gap: 14px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
       color: var(--ink);
       font-size: 0.95rem;
+      font-family: inherit;
     }
-
-    .success-msg {
+    textarea { min-height: 92px; resize: vertical; }
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .summary-box strong { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+    .summary-box span { font-size: 0.84rem; color: var(--muted); }
+    .status-msg {
       display: none;
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--accent-soft);
       color: var(--ink);
       font-size: 0.9rem;
     }
 
     footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 36px;
-      color: var(--muted);
-      font-size: 0.9rem;
+      background: var(--dark-footer);
+      color: #f3eee8;
+      padding: 40px 0 34px;
+      margin-top: 24px;
+    }
+    .footer-brand { font-family: "Cormorant Garamond", serif; font-size: 2rem; line-height: 1; }
+    .footer-sub { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; margin: 6px 0 14px; }
+    .footer-desc { color: rgba(243, 238, 232, 0.75); font-size: 0.93rem; max-width: 460px; margin-bottom: 24px; }
+    .footer-heading { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #d5b293; margin-bottom: 10px; }
+    .footer-block { margin-bottom: 20px; font-size: 0.95rem; }
+    .footer-block a { color: #fff; text-decoration: none; }
+    .footer-phone { font-size: 1.25rem; font-weight: 600; display: inline-block; margin: 4px 0; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 22px;
+      padding-top: 18px;
+      font-size: 0.82rem;
+      color: rgba(243, 238, 232, 0.6);
+      display: grid;
+      gap: 6px;
     }
 
-    footer a {
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 500;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 11, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(540px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border-radius: 26px;
+      padding: 22px;
+      position: relative;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
     }
 
-    @media (max-width: 420px) {
-      .brand-sub { max-width: 130px; }
-      .nav-actions .btn-dark { padding: 10px 16px; font-size: 0.88rem; }
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -381,8 +581,17 @@
         </div>
       </a>
       <div class="nav-actions">
-        <a href="#booking" class="btn btn-dark" style="padding: 11px 20px; font-size: 0.9rem;">Записаться</a>
-        <button class="burger" type="button" aria-label="Меню" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">≡</button>
+        <button type="button" class="btn btn-dark" style="padding:10px 18px;font-size:0.9rem;" onclick="openBookingModal()">Записаться</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">≡</button>
+      </div>
+    </div>
+    <div class="drawer" id="drawer">
+      <div class="container drawer-links">
+        <a href="#services" onclick="closeDrawer()">Услуги и прайс</a>
+        <a href="#promos" onclick="closeDrawer()">Акции</a>
+        <a href="#space" onclick="closeDrawer()">О салоне</a>
+        <a href="#contacts" onclick="closeDrawer()">Контакты</a>
+        <a href="tel:+79269909109" class="drawer-phone">+7 (926) 990-91-09</a>
       </div>
     </div>
   </header>
@@ -404,7 +613,7 @@
       </div>
 
       <div class="hero-cta">
-        <a href="#booking" class="btn btn-dark">Записаться онлайн</a>
+        <button type="button" class="btn btn-dark" onclick="openBookingModal()">Записаться онлайн</button>
         <a href="#services" class="btn btn-light">Смотреть прайс и меню</a>
       </div>
 
@@ -422,133 +631,345 @@
           <div class="stat-lbl">от м. Савёловская</div>
         </div>
       </div>
+
+      <div class="photo-showcase">
+        <img
+          src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80"
+          alt="Уход за волосами в A.S Nails"
+        />
+        <div class="photo-overlay">
+          <div class="photo-kicker">Beauty &amp; Care</div>
+          <div class="photo-title">Премиальный уход и комфорт для вас</div>
+        </div>
+      </div>
+
+      <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" class="dikidi-strip">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="dikidi-icon">✦</div>
+          <div>
+            <strong>Онлайн-запись 24/7</strong>
+            <span>Удобный выбор мастера и времени</span>
+          </div>
+        </div>
+        <span style="font-weight:600;">Dikidi →</span>
+      </a>
     </section>
 
     <section id="services" class="section container">
-      <h2>Прайс и меню</h2>
-      <p class="section-sub">Цены ориентировочные — точную стоимость мастер подтвердит перед процедурой.</p>
+      <div class="eyebrow">Подробное меню</div>
+      <h2>Меню услуг и прайс</h2>
+      <p class="section-sub">Выберите категорию, чтобы ознакомиться с составом процедуры, длительностью и стоимостью. * Цены указаны ориентировочные (примерные). Точную стоимость уточняйте у администратора или при записи в Dikidi.</p>
 
       <div class="filters" id="filters">
-        <button class="chip active" data-cat="all">Все</button>
-        <button class="chip" data-cat="nails">Маникюр</button>
-        <button class="chip" data-cat="pedicure">Педикюр</button>
-        <button class="chip" data-cat="hair">Волосы</button>
-        <button class="chip" data-cat="beauty">Брови и макияж</button>
+        <button type="button" class="chip active" data-cat="all">Все</button>
+        <button type="button" class="chip" data-cat="nails">Маникюр</button>
+        <button type="button" class="chip" data-cat="pedicure">Педикюр</button>
+        <button type="button" class="chip" data-cat="hair">Стрижки и окрашивания</button>
+        <button type="button" class="chip" data-cat="beauty">Брови и макияж</button>
       </div>
 
-      <div class="grid" id="services-grid"></div>
+      <div class="menu-list" id="menuList"></div>
+    </section>
+
+    <section id="promos" class="section container">
+      <div class="eyebrow">Спецпредложения</div>
+      <h2>Акции и подарки</h2>
+      <p class="section-sub">Воспользоваться акцией при записи →</p>
+
+      <div class="promo-list">
+        <div class="promo-box featured">
+          <div class="promo-tag">Для новых гостей</div>
+          <h3>Скидка 10% на первый визит</h3>
+          <p>Познакомьтесь с мастерами A.S Nails с приятным бонусом на любую услугу: маникюр, педикюр, стрижку, окрашивание или макияж.</p>
+          <button type="button" class="btn" onclick="openBookingModal('Скидка 10% на первый визит')">Записаться со скидкой</button>
+        </div>
+
+        <div class="promo-box">
+          <div class="promo-tag">Уход в подарок</div>
+          <h3>Уход для волос при любом окрашивании</h3>
+          <p>При записи на сложное или однотонное окрашивание мы дарим восстанавливающую уходовую процедуру для блеска и мягкости волос.</p>
+          <button type="button" class="btn btn-light" onclick="openBookingModal('Сложное окрашивание (AirTouch / Балаяж)')">Выбрать услугу</button>
+        </div>
+
+        <div class="promo-box">
+          <div class="promo-tag">Выгодное комбо</div>
+          <h3>Комплекс «Маникюр + Педикюр»</h3>
+          <p>Сэкономьте время и бюджет: идеальное покрытие рук и ног за одно посещение в комфортном кресле.</p>
+          <button type="button" class="btn btn-light" onclick="openBookingModal('Комплекс «Маникюр + Педикюр»')">Записаться на комбо</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="space" class="section container">
+      <div class="eyebrow">О пространстве</div>
+      <h2>Почему гости выбирают A.S Nails</h2>
+      <p class="section-sub">Мы создали пространство на Бутырской, где каждая деталь работает на ваш комфорт: от стерильного инструмента и премиальных материалов до вкусного кофе и внимательного отношения мастеров.</p>
+
+      <div class="reasons">
+        <div class="reason">
+          <div class="reason-ico">✓</div>
+          <div>
+            <strong>Стерильность по СанПиН</strong>
+            <span>Все инструменты проходят полную дезинфекцию и стерилизацию, крафт-пакет вскрывается при вас.</span>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-ico">◈</div>
+          <div>
+            <strong>Всё в одном месте</strong>
+            <span>Маникюр, педикюр, стрижки, окрашивания, брови и макияж — удобно экономить время на сборах.</span>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-ico">⌖</div>
+          <div>
+            <strong>Удобная локация</strong>
+            <span>Москва, ул. Бутырская, д. 6 — всего 5 минут пешком от метро Савёловская.</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" class="btn btn-light" style="width:100%;">Записаться напрямую в Dikidi →</a>
     </section>
 
     <section id="booking" class="section container">
-      <h2>Онлайн-запись</h2>
-      <p class="section-sub">Оставьте заявку на сайте или запишитесь мгновенно через Dikidi.</p>
-
-      <div class="booking-box">
-        <form id="booking-form" action="https://formspree.io/f/ТВОЙ_КОД" method="POST">
-          <div>
-            <label for="service-select">Услуга</label>
-            <select id="service-select" name="service" required></select>
-          </div>
-          <div>
-            <label for="name">Ваше имя</label>
-            <input type="text" id="name" name="name" placeholder="Анна" required />
-          </div>
-          <div>
-            <label for="phone">Телефон</label>
-            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required />
-          </div>
-          <div>
-            <label for="date">Желаемая дата</label>
-            <input type="date" id="date" name="date" required />
-          </div>
-          <button type="submit" class="btn btn-dark">Отправить заявку</button>
-          <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" class="btn btn-light">Записаться в Dikidi</a>
-          <div class="success-msg" id="success-msg">
-            Заявка отправлена! Мы скоро свяжемся с вами, чтобы подтвердить время.
-          </div>
-        </form>
+      <div class="eyebrow">Онлайн-запись</div>
+      <h2>Оставьте заявку — администратор свяжется для подтверждения</h2>
+      <div class="booking-card">
+        <div class="booking-pill">-10% на 1-й визит</div>
+        <div id="inlineBookingMount"></div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer id="contacts">
     <div class="container">
-      © A.S Nails · Москва, ул. Бутырская, д. 6 ·
-      <a href="tel:+79269909109">+7 (926) 990-91-09</a> ·
-      <a href="https://instagram.com/a.s__nails" target="_blank" rel="noopener">@a.s__nails</a>
+      <div class="footer-brand">A.S Nails</div>
+      <div class="footer-sub">Beauty Salon</div>
+      <p class="footer-desc">Стрижки, окрашивания, маникюр, педикюр, брови и макияж рядом с метро Савёловская. Скидка 10% на первый визит.</p>
+
+      <div class="footer-block">
+        <div class="footer-heading">Контакты</div>
+        <div>Москва, ул. Бутырская, д. 6 (м. Савёловская)</div>
+        <a href="tel:+79269909109" class="footer-phone">+7 (926) 990-91-09</a>
+        <div style="color:rgba(243,238,232,0.72);font-size:0.88rem;">Ежедневно с 10:00 до 22:00</div>
+      </div>
+
+      <div class="footer-block">
+        <div class="footer-heading">Соцсети и запись</div>
+        <div><a href="https://instagram.com/a.s__nails" target="_blank" rel="noopener">Instagram: @a.s__nails ↗</a></div>
+        <div style="margin-top:6px;"><a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener">Онлайн-запись Dikidi ↗</a></div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 A.S Nails. Все права защищены.</div>
+        <div>Демонстрационная страница салона красоты (цены ориентировочные).</div>
+      </div>
     </div>
   </footer>
 
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);">A.S Nails · Савёловская</div>
+          <h3 id="modalTitle" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;">Онлайн-запись</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modalBookingMount"></div>
+      <div style="text-align:center;margin-top:14px;font-size:0.84rem;color:var(--muted);">
+        <a href="https://dikidi.app/app/asnails" target="_blank" rel="noopener" style="color:inherit;">Или записаться сразу через приложение Dikidi ↗</a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const services = [
-      { cat: "nails", name: "Маникюр с покрытием гель-лак", desc: "Снятие, комбинированный маникюр, выравнивание и покрытие.", price: "2 200 ₽" },
-      { cat: "nails", name: "Наращивание ногтей", desc: "Моделирование формы, укрепление и однотонное покрытие.", price: "3 800 ₽" },
-      { cat: "nails", name: "Френч / дизайн ногтей", desc: "Классический френч, втирка, блёстки или дизайн.", price: "от 500 ₽" },
-      { cat: "pedicure", name: "Смарт-педикюр с покрытием", desc: "Обработка стопы и пальчиков, стойкое покрытие.", price: "2 800 ₽" },
-      { cat: "hair", name: "Женская стрижка + укладка", desc: "Мытьё головы, стрижка по форме и укладка.", price: "2 500 ₽" },
-      { cat: "hair", name: "Сложное окрашивание волос", desc: "Airtouch, балаяж или мелирование с уходом.", price: "от 7 500 ₽" },
-      { cat: "beauty", name: "Архитектура и окрашивание бровей", desc: "Коррекция воском/пинцетом и окрашивание.", price: "1 500 ₽" },
-      { cat: "beauty", name: "Вечерний макияж", desc: "Стойкий образ для мероприятия или фотосессии.", price: "3 500 ₽" }
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+    const servicesData = [
+      { id: "manicure-gel", cat: "nails", catLabel: "Маникюр", duration: "1 ч 30 мин", name: "Комбинированный маникюр + гель-лак", desc: "Снятие старого покрытия, обработка кутикулы, выравнивание базой, покрытие гель-лаком в один тон и масло для кутикулы.", price: "2 400 ₽" },
+      { id: "nails-design", cat: "nails", catLabel: "Маникюр", duration: "2 ч 30 мин", name: "Наращивание ногтей с дизайном", desc: "Моделирование желаемой длины и формы (миндаль, квадрат, стилет), укрепление, покрытие и трендовый дизайн или френч.", price: "4 200 ₽" },
+      { id: "nails-strengthen", cat: "nails", catLabel: "Маникюр", duration: "1 ч 45 мин", name: "Укрепление гелем / полигелем", desc: "Комфортное укрепление натуральных ногтей, ремонт трещин и идеальное покрытие с гарантией носки.", price: "2 900 ₽" },
+      { id: "pedicure-gel", cat: "pedicure", catLabel: "Педикюр", duration: "1 ч 45 мин", name: "Полный педикюр + гель-лак", desc: "Обработка стоп и пальчиков (аппарат/комби), шлифовка, скрабирование, увлажняющий крем и покрытие гель-лаком.", price: "3 200 ₽" },
+      { id: "pedicure-hygiene", cat: "pedicure", catLabel: "Педикюр", duration: "1 ч 10 мин", name: "Гигиенический педикюр (без покрытия)", desc: "Бережная обработка стоп и ногтевой пластины, удаление огрубевшей кожи и питательный уход.", price: "2 500 ₽" },
+      { id: "haircut", cat: "hair", catLabel: "Стрижки и окрашивания", duration: "1 ч 15 мин", name: "Женская стрижка и укладка", desc: "Консультация стилиста, мытьё головы с массажем, стрижка по форме лица и финишная укладка на брашинг.", price: "2 800 ₽" },
+      { id: "hair-color-one", cat: "hair", catLabel: "Стрижки и окрашивания", duration: "2 ч", name: "Окрашивание в один тон", desc: "Равномерный насыщенный цвет по всей длине или тонирование корней с защитным уходом для блеска волос.", price: "от 4 800 ₽" },
+      { id: "hair-airtouch", cat: "hair", catLabel: "Стрижки и окрашивания", duration: "3 ч 30 мин", name: "Сложное окрашивание (AirTouch / Балаяж)", desc: "Индивидуальный подбор оттенка, осветление в щадящей технике, тонирование и восстанавливающий уход в подарок.", price: "от 9 500 ₽" },
+      { id: "brows", cat: "beauty", catLabel: "Брови и макияж", duration: "45 мин", name: "Архитектура и окрашивание бровей", desc: "Подбор идеальной формы, деликатная коррекция воском/пинцетом и стойкое окрашивание краской или хной.", price: "1 600 ₽" },
+      { id: "makeup", cat: "beauty", catLabel: "Брови и макияж", duration: "1 ч 15 мин", name: "Дневной или вечерний макияж", desc: "Стойкий макияж с учётом типа кожи и образа, подготовка лица, проработка глаз, тона и накладные пучки по желанию.", price: "3 500 ₽" },
+      { id: "combo-first", cat: "nails", catLabel: "Акция", duration: "1 ч 30 мин", name: "Скидка 10% на первый визит", desc: "Специальное предложение для новых гостей на любую услугу салона A.S Nails.", price: "−10%" },
+      { id: "combo-mp", cat: "pedicure", catLabel: "Комбо", duration: "2 ч 30 мин", name: "Комплекс «Маникюр + Педикюр»", desc: "Одновременный или последовательный уход за руками и стопами по выгодной цене.", price: "5 200 ₽" }
     ];
 
-    const grid = document.getElementById("services-grid");
-    const select = document.getElementById("service-select");
+    const menuList = document.getElementById("menuList");
+    const filters = document.getElementById("filters");
 
-    function render(filter = "all") {
-      grid.innerHTML = "";
-      const list = filter === "all" ? services : services.filter(s => s.cat === filter);
-      list.forEach(s => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-top">
-            <div><h3>${s.name}</h3><p>${s.desc}</p></div>
-            <div class="price">${s.price}</div>
+    function renderMenu(category = "all") {
+      const items = category === "all"
+        ? servicesData.slice(0, 10)
+        : servicesData.filter(item => item.cat === category);
+
+      menuList.innerHTML = items.map(item => `
+        <article class="menu-card">
+          <div class="menu-top">
+            <span class="cat-tag">${item.catLabel}</span>
+            <span class="duration">◷ ${item.duration}</span>
           </div>
-          <button type="button" class="btn btn-light" style="padding:10px 16px;font-size:0.86rem;" onclick="pickService('${s.name}')">Выбрать</button>
-        `;
-        grid.appendChild(card);
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="menu-bottom">
+            <div>
+              <span class="price-lbl">Ориентировочно</span>
+              <span class="price-val">${item.price}</span>
+            </div>
+            <button type="button" class="btn btn-light" style="padding:10px 22px;" onclick="openBookingModal('${item.name.replace(/'/g, "\\'")}')">Выбрать</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      filters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu(btn.dataset.cat);
+    });
+
+    function createBookingFormMarkup(prefix) {
+      const today = new Date().toISOString().split("T")[0];
+      const options = servicesData.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+      const times = ["10:00", "11:30", "13:00", "15:00", "17:00", "19:00", "20:30"]
+        .map(t => `<option value="${t}" ${t === "15:00" ? "selected" : ""}>${t}</option>`).join("");
+
+      return `
+        <form class="form-grid" id="${prefix}Form">
+          <div>
+            <label for="${prefix}Service">Выберите услугу</label>
+            <select id="${prefix}Service" name="service">${options}</select>
+          </div>
+          <div class="row-2">
+            <div>
+              <label for="${prefix}Date">Желаемая дата</label>
+              <input type="date" id="${prefix}Date" name="date" value="${today}" required />
+            </div>
+            <div>
+              <label for="${prefix}Time">Удобное время</label>
+              <select id="${prefix}Time" name="time">${times}</select>
+            </div>
+          </div>
+          <div>
+            <label for="${prefix}Name">Ваше имя</label>
+            <input type="text" id="${prefix}Name" name="name" placeholder="Например, Анна" required />
+          </div>
+          <div>
+            <label for="${prefix}Phone">Телефон</label>
+            <input type="tel" id="${prefix}Phone" name="phone" placeholder="+7 (999) 000-00-00" required />
+          </div>
+          <div>
+            <label for="${prefix}Comment">Комментарий (необязательно)</label>
+            <textarea id="${prefix}Comment" name="comment" placeholder="Пожелания по мастеру, дизайну или снятию..."></textarea>
+          </div>
+          <div class="summary-box">
+            <strong id="${prefix}SummaryTitle">Комбинированный маникюр + гель-лак</strong>
+            <span id="${prefix}SummaryMeta">2 400 ₽ · 1 ч 30 мин · Цена ориентировочная. На первый визит действует скидка 10%.</span>
+          </div>
+          <button type="submit" class="btn btn-dark">Подтвердить заявку на запись</button>
+          <div class="status-msg" id="${prefix}Status"></div>
+        </form>
+      `;
+    }
+
+    document.getElementById("inlineBookingMount").innerHTML = createBookingFormMarkup("inline");
+    document.getElementById("modalBookingMount").innerHTML = createBookingFormMarkup("modal");
+
+    function bindForm(prefix) {
+      const form = document.getElementById(`${prefix}Form`);
+      const select = document.getElementById(`${prefix}Service`);
+      const titleEl = document.getElementById(`${prefix}SummaryTitle`);
+      const metaEl = document.getElementById(`${prefix}SummaryMeta`);
+      const statusEl = document.getElementById(`${prefix}Status`);
+
+      const syncSummary = () => {
+        const found = servicesData.find(s => s.name === select.value) || servicesData[0];
+        titleEl.textContent = found.name;
+        metaEl.textContent = `${found.price} · ${found.duration} · Цена ориентировочная. На первый визит действует скидка 10%.`;
+      };
+
+      select.addEventListener("change", syncSummary);
+      syncSummary();
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        statusEl.style.display = "none";
+
+        if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
+          statusEl.textContent = "Форма проверена локально. Чтобы заявки приходили на почту, вставьте свой URL Formspree в FORMSPREE_ENDPOINT.";
+          statusEl.style.display = "block";
+          return;
+        }
+
+        try {
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+
+          if (response.ok) {
+            form.reset();
+            syncSummary();
+            statusEl.textContent = "Заявка отправлена! Администратор свяжется с вами для подтверждения времени.";
+            statusEl.style.display = "block";
+          } else {
+            statusEl.textContent = "Не удалось отправить заявку. Проверьте ссылку Formspree или запишитесь через Dikidi.";
+            statusEl.style.display = "block";
+          }
+        } catch (err) {
+          statusEl.textContent = "Ошибка сети при отправке. Попробуйте ещё раз или перейдите в Dikidi.";
+          statusEl.style.display = "block";
+        }
       });
     }
 
-    services.forEach(s => {
-      const opt = document.createElement("option");
-      opt.value = s.name;
-      opt.textContent = `${s.name} — ${s.price}`;
-      select.appendChild(opt);
-    });
+    bindForm("inline");
+    bindForm("modal");
 
-    window.pickService = name => {
-      select.value = name;
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    const modal = document.getElementById("bookingModal");
+    window.openBookingModal = function(serviceName) {
+      if (serviceName) {
+        const modalSelect = document.getElementById("modalService");
+        const exists = Array.from(modalSelect.options).some(o => o.value === serviceName);
+        if (exists) {
+          modalSelect.value = serviceName;
+          modalSelect.dispatchEvent(new Event("change"));
+        }
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
     };
 
-    document.getElementById("filters").addEventListener("click", e => {
-      if (!e.target.classList.contains("chip")) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      e.target.classList.add("active");
-      render(e.target.dataset.cat);
-    });
+    function closeBookingModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
 
-    document.getElementById("booking-form").addEventListener("submit", async e => {
-      const action = e.target.getAttribute("action");
-      e.preventDefault();
-      if (action.includes("ТВОЙ_КОД")) {
-        document.getElementById("success-msg").style.display = "block";
-        return;
-      }
-      const res = await fetch(action, {
-        method: "POST",
-        body: new FormData(e.target),
-        headers: { Accept: "application/json" }
-      });
-      if (res.ok) {
-        e.target.reset();
-        document.getElementById("success-msg").style.display = "block";
-      }
-    });
+    document.getElementById("closeModalBtn").addEventListener("click", closeBookingModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeBookingModal(); });
 
-    render();
+    const burgerBtn = document.getElementById("burgerBtn");
+    const drawer = document.getElementById("drawer");
+    burgerBtn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      burgerBtn.setAttribute("aria-expanded", String(open));
+    });
+    window.closeDrawer = function() {
+      drawer.classList.remove("open");
+      burgerBtn.setAttribute("aria-expanded", "false");
+    };
+
+    renderMenu("all");
   </script>
 </body>
 </html>
