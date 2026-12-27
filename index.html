@@ -676,6 +676,20 @@
     .footer-block { margin-bottom: 20px; font-size: 0.95rem; }
     .footer-block a { color: #fff; text-decoration: none; }
     .footer-phone { font-size: 1.25rem; font-weight: 600; display: inline-block; margin: 4px 0; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .footer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f3eee8;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .footer-chip:hover { border-color: rgba(213, 178, 147, 0.65); }
     .footer-bottom {
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       margin-top: 22px;
@@ -960,8 +974,16 @@
       <div class="footer-block">
         <div class="footer-heading">Контакты</div>
         <div>Москва, ул. Бутырская, д. 6 (м. Савёловская)</div>
+        <div class="footer-actions">
+          <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%91%D1%83%D1%82%D1%8B%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%20%D0%B4.%206" target="_blank" rel="noopener" class="footer-chip">Яндекс Карты ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%91%D1%83%D1%82%D1%8B%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%20%D0%B4.%206" target="_blank" rel="noopener" class="footer-chip">Google Maps ↗</a>
+        </div>
         <a href="tel:+79269909109" class="footer-phone">+7 (926) 990-91-09</a>
         <div style="color:rgba(243,238,232,0.72);font-size:0.88rem;">Ежедневно с 10:00 до 22:00</div>
+        <div class="footer-actions">
+          <a href="https://t.me/+79269909109" target="_blank" rel="noopener" class="footer-chip">Telegram ↗</a>
+          <a href="https://wa.me/79269909109" target="_blank" rel="noopener" class="footer-chip">WhatsApp ↗</a>
+        </div>
       </div>
 
       <div class="footer-block">
