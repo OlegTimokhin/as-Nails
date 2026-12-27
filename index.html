@@ -329,7 +329,7 @@
     .section-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; }
 
     .service-search-wrap {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .service-search-input {
       width: 100%;
@@ -347,6 +347,30 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(184, 139, 103, 0.16);
     }
+
+    .search-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      min-height: 24px;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent-dark);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 0;
+      font-family: inherit;
+    }
+    .reset-link:hover { color: var(--ink); }
 
     .filters {
       display: flex;
@@ -807,6 +831,11 @@
         />
       </div>
 
+      <div class="search-meta">
+        <span id="serviceCount" aria-live="polite"></span>
+        <button type="button" class="reset-link" id="resetSearchBtn" style="display:none;">Сбросить фильтры</button>
+      </div>
+
       <div class="filters" id="filters">
         <button type="button" class="chip active" data-cat="all">Все</button>
         <button type="button" class="chip" data-cat="nails">Маникюр</button>
@@ -861,21 +890,21 @@
           <div class="promo-tag">Для новых гостей</div>
           <h3>Скидка 10% на первый визит</h3>
           <p>Познакомьтесь с мастерами A.S Nails с приятным бонусом на любую услугу: маникюр, педикюр, стрижку, окрашивание или макияж.</p>
-          <button type="button" class="btn" onclick="openBookingModal('Скидка 10% на первый визит')">Записаться со скидкой</button>
+          <button type="button" class="btn" onclick="openBookingModal(null, null, 'Скидка 10% на первый визит')">Записаться со скидкой</button>
         </div>
 
         <div class="promo-box">
           <div class="promo-tag">Уход в подарок</div>
           <h3>Уход для волос при любом окрашивании</h3>
           <p>При записи на сложное или однотонное окрашивание мы дарим восстанавливающую уходовую процедуру для блеска и мягкости волос.</p>
-          <button type="button" class="btn btn-light" onclick="openBookingModal('Комплекс маникюр (снятие, комбинированный/аппаратный/...)')">Выбрать услугу</button>
+          <button type="button" class="btn btn-light" onclick="openBookingModal(null, null, 'Уход для волос при любом окрашивании')">Выбрать акцию</button>
         </div>
 
         <div class="promo-box">
           <div class="promo-tag">Выгодное комбо</div>
           <h3>Комплекс «Маникюр + Педикюр»</h3>
           <p>Сэкономьте время и бюджет: идеальное покрытие рук и ног за одно посещение в комфортном кресле.</p>
-          <button type="button" class="btn btn-light" onclick="openBookingModal('Комплекс педикюр (снятие, комбинированный/аппаратный/...)')">Записаться на комбо</button>
+          <button type="button" class="btn btn-light" onclick="openBookingModal('Комплекс педикюр (снятие, комбинированный/аппаратный/...)', null, 'Комплекс «Маникюр + Педикюр»')">Записаться на комбо</button>
         </div>
       </div>
     </section>
@@ -1088,7 +1117,20 @@
     const menuList = document.getElementById("menuList");
     const filters = document.getElementById("filters");
     const serviceSearch = document.getElementById("serviceSearch");
+    const serviceCount = document.getElementById("serviceCount");
+    const resetSearchBtn = document.getElementById("resetSearchBtn");
     let currentCategory = "all";
+
+    function resetServiceFilters() {
+      currentCategory = "all";
+      serviceSearch.value = "";
+      filters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      const allChip = filters.querySelector('.chip[data-cat="all"]');
+      if (allChip) allChip.classList.add("active");
+      renderMenu("all", "");
+    }
+
+    resetSearchBtn.addEventListener("click", resetServiceFilters);
 
     function renderMenu(category = currentCategory, query = serviceSearch ? serviceSearch.value : "") {
       currentCategory = category;
@@ -1106,8 +1148,19 @@
         );
       });
 
+      const isFiltered = category !== "all" || normalizedQuery !== "";
+      serviceCount.textContent = isFiltered
+        ? `Найдено услуг: ${items.length} из ${servicesData.length}`
+        : `Всего услуг: ${servicesData.length}`;
+      resetSearchBtn.style.display = isFiltered ? "inline-block" : "none";
+
       if (!items.length) {
-        menuList.innerHTML = `<article class="menu-card"><p style="margin-bottom:0;text-align:center;">По вашему запросу услуги не найдены.</p></article>`;
+        menuList.innerHTML = `
+          <article class="menu-card" style="text-align:center;">
+            <p style="margin-bottom:14px;">По вашему запросу услуги не найдены.</p>
+            <button type="button" class="btn btn-light" style="padding:10px 20px;" onclick="resetServiceFilters()">Сбросить фильтры</button>
+          </article>
+        `;
         return;
       }
 
@@ -1129,6 +1182,8 @@
         </article>
       `).join("");
     }
+
+    window.resetServiceFilters = resetServiceFilters;
 
     serviceSearch.addEventListener("input", () => {
       renderMenu(currentCategory, serviceSearch.value);
@@ -1226,6 +1281,8 @@
             <input type="text" id="${prefix}Website" name="_gotcha" tabindex="-1" autocomplete="off" />
           </div>
 
+          <input type="hidden" id="${prefix}Promo" name="promo" value="" />
+
           <div>
             <label for="${prefix}Service">Выберите услугу</label>
             <select id="${prefix}Service" name="service">${options}</select>
@@ -1285,6 +1342,7 @@
       const form = document.getElementById(`${prefix}Form`);
       const select = document.getElementById(`${prefix}Service`);
       const specSelect = document.getElementById(`${prefix}Specialist`);
+      const promoInput = document.getElementById(`${prefix}Promo`);
       const hpInput = document.getElementById(`${prefix}Website`);
       const titleEl = document.getElementById(`${prefix}SummaryTitle`);
       const metaEl = document.getElementById(`${prefix}SummaryMeta`);
@@ -1293,8 +1351,9 @@
       const syncSummary = () => {
         const found = servicesData.find(s => s.name === select.value) || servicesData[0];
         const masterText = specSelect && specSelect.value ? ` · Мастер: ${specSelect.value}` : "";
+        const promoText = promoInput && promoInput.value ? ` · Акция: ${promoInput.value}` : "";
         titleEl.textContent = found.name;
-        metaEl.textContent = `${found.price} · ${found.duration}${masterText} · Цена ориентировочная. На первый визит действует скидка 10%.`;
+        metaEl.textContent = `${found.price} · ${found.duration}${masterText}${promoText} · Цена ориентировочная. На первый визит действует скидка 10%.`;
       };
 
       select.addEventListener("change", syncSummary);
@@ -1324,6 +1383,7 @@
 
           if (response.ok) {
             form.reset();
+            if (promoInput) promoInput.value = "";
             syncSummary();
             statusEl.textContent = "Заявка отправлена! Администратор свяжется с вами для подтверждения времени.";
             statusEl.style.display = "block";
@@ -1342,20 +1402,23 @@
     bindForm("modal");
 
     const modal = document.getElementById("bookingModal");
-    window.openBookingModal = function(serviceName, specialistName) {
+    window.openBookingModal = function(serviceName, specialistName, promoName) {
       if (serviceName) {
         const modalSelect = document.getElementById("modalService");
         const exists = Array.from(modalSelect.options).some(o => o.value === serviceName);
         if (exists) {
           modalSelect.value = serviceName;
-          modalSelect.dispatchEvent(new Event("change"));
         }
       }
       const modalSpec = document.getElementById("modalSpecialist");
       if (modalSpec) {
         modalSpec.value = specialistName || "";
-        modalSpec.dispatchEvent(new Event("change"));
       }
+      const modalPromo = document.getElementById("modalPromo");
+      if (modalPromo) {
+        modalPromo.value = promoName || "";
+      }
+      document.getElementById("modalService").dispatchEvent(new Event("change"));
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
     };
