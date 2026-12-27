@@ -328,6 +328,26 @@
     }
     .section-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; }
 
+    .service-search-wrap {
+      margin-bottom: 14px;
+    }
+    .service-search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .service-search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 139, 103, 0.16);
+    }
+
     .filters {
       display: flex;
       gap: 8px;
@@ -748,6 +768,17 @@
       <h2>Меню услуг и прайс</h2>
       <p class="section-sub">Выберите категорию, чтобы ознакомиться с составом процедуры, длительностью и стоимостью. * Цены указаны ориентировочные (примерные). Точную стоимость уточняйте у администратора или при записи в Dikidi.</p>
 
+      <div class="service-search-wrap">
+        <input
+          type="search"
+          id="serviceSearch"
+          class="service-search-input"
+          placeholder="Поиск услуги (например, маникюр, смарт, брови, снятие)..."
+          autocomplete="off"
+          aria-label="Поиск по услугам"
+        />
+      </div>
+
       <div class="filters" id="filters">
         <button type="button" class="chip active" data-cat="all">Все</button>
         <button type="button" class="chip" data-cat="nails">Маникюр</button>
@@ -1028,11 +1059,29 @@
 
     const menuList = document.getElementById("menuList");
     const filters = document.getElementById("filters");
+    const serviceSearch = document.getElementById("serviceSearch");
+    let currentCategory = "all";
 
-    function renderMenu(category = "all") {
-      const items = category === "all"
-        ? servicesData
-        : servicesData.filter(item => item.cat === category);
+    function renderMenu(category = currentCategory, query = serviceSearch ? serviceSearch.value : "") {
+      currentCategory = category;
+      const normalizedQuery = query.trim().toLowerCase();
+
+      const items = servicesData.filter(item => {
+        const matchesCat = category === "all" || item.cat === category;
+        if (!matchesCat) return false;
+        if (!normalizedQuery) return true;
+
+        return (
+          item.name.toLowerCase().includes(normalizedQuery) ||
+          item.catLabel.toLowerCase().includes(normalizedQuery) ||
+          item.desc.toLowerCase().includes(normalizedQuery)
+        );
+      });
+
+      if (!items.length) {
+        menuList.innerHTML = `<article class="menu-card"><p style="margin-bottom:0;text-align:center;">По вашему запросу услуги не найдены.</p></article>`;
+        return;
+      }
 
       menuList.innerHTML = items.map(item => `
         <article class="menu-card">
@@ -1053,12 +1102,16 @@
       `).join("");
     }
 
+    serviceSearch.addEventListener("input", () => {
+      renderMenu(currentCategory, serviceSearch.value);
+    });
+
     filters.addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
       filters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
-      renderMenu(btn.dataset.cat);
+      renderMenu(btn.dataset.cat, serviceSearch.value);
     });
 
     const specialistsGrid = document.getElementById("specialistsGrid");
