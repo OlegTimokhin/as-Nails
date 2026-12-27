@@ -611,6 +611,34 @@
       font-size: 0.9rem;
     }
 
+    .hp-field {
+      position: absolute !important;
+      left: -9999px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--ink);
+      padding: 0;
+    }
+
     footer {
       background: var(--dark-footer);
       color: #f3eee8;
@@ -1182,15 +1210,32 @@
     function createBookingFormMarkup(prefix) {
       const today = new Date().toISOString().split("T")[0];
       const options = servicesData.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+      const specialistOptions = [
+        `<option value="">Любой свободный мастер</option>`,
+        ...specialistsData
+          .filter(s => s.roleGroup !== "admin")
+          .map(s => `<option value="${s.name}">${s.name} (${s.role})</option>`)
+      ].join("");
       const times = ["10:00", "11:30", "13:00", "15:00", "17:00", "19:00", "20:30"]
         .map(t => `<option value="${t}" ${t === "15:00" ? "selected" : ""}>${t}</option>`).join("");
 
       return `
         <form class="form-grid" id="${prefix}Form">
+          <div class="hp-field" aria-hidden="true">
+            <label for="${prefix}Website">Не заполняйте это поле</label>
+            <input type="text" id="${prefix}Website" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div>
             <label for="${prefix}Service">Выберите услугу</label>
             <select id="${prefix}Service" name="service">${options}</select>
           </div>
+
+          <div>
+            <label for="${prefix}Specialist">Мастер (необязательно)</label>
+            <select id="${prefix}Specialist" name="specialist">${specialistOptions}</select>
+          </div>
+
           <div class="row-2">
             <div>
               <label for="${prefix}Date">Желаемая дата</label>
@@ -1201,24 +1246,34 @@
               <select id="${prefix}Time" name="time">${times}</select>
             </div>
           </div>
+
           <div>
             <label for="${prefix}Name">Ваше имя</label>
             <input type="text" id="${prefix}Name" name="name" placeholder="Например, Анна" required />
           </div>
+
           <div>
             <label for="${prefix}Phone">Телефон</label>
             <input type="tel" id="${prefix}Phone" name="phone" placeholder="+7 (999) 000-00-00" required />
           </div>
+
           <div>
             <label for="${prefix}Comment">Комментарий (необязательно)</label>
-            <textarea id="${prefix}Comment" name="comment" placeholder="Пожелания по мастеру, дизайну или снятию..."></textarea>
+            <textarea id="${prefix}Comment" name="comment" placeholder="Пожелания по дизайну или снятию..."></textarea>
           </div>
+
           <div class="summary-box">
             <strong id="${prefix}SummaryTitle">Комплекс маникюр (снятие, комбинированный/аппаратный/...)</strong>
             <span id="${prefix}SummaryMeta">от 3 500 ₽ · 1 ч 30 мин · Цена ориентировочная. На первый визит действует скидка 10%.</span>
           </div>
+
+          <label class="consent-row" for="${prefix}Consent">
+            <input type="checkbox" id="${prefix}Consent" name="consent" required />
+            <span>Соглашаюсь на обработку персональных данных для связи и подтверждения записи.</span>
+          </label>
+
           <button type="submit" class="btn btn-dark">Подтвердить заявку на запись</button>
-          <div class="status-msg" id="${prefix}Status"></div>
+          <div class="status-msg" id="${prefix}Status" aria-live="polite"></div>
         </form>
       `;
     }
@@ -1229,22 +1284,30 @@
     function bindForm(prefix) {
       const form = document.getElementById(`${prefix}Form`);
       const select = document.getElementById(`${prefix}Service`);
+      const specSelect = document.getElementById(`${prefix}Specialist`);
+      const hpInput = document.getElementById(`${prefix}Website`);
       const titleEl = document.getElementById(`${prefix}SummaryTitle`);
       const metaEl = document.getElementById(`${prefix}SummaryMeta`);
       const statusEl = document.getElementById(`${prefix}Status`);
 
       const syncSummary = () => {
         const found = servicesData.find(s => s.name === select.value) || servicesData[0];
+        const masterText = specSelect && specSelect.value ? ` · Мастер: ${specSelect.value}` : "";
         titleEl.textContent = found.name;
-        metaEl.textContent = `${found.price} · ${found.duration} · Цена ориентировочная. На первый визит действует скидка 10%.`;
+        metaEl.textContent = `${found.price} · ${found.duration}${masterText} · Цена ориентировочная. На первый визит действует скидка 10%.`;
       };
 
       select.addEventListener("change", syncSummary);
+      if (specSelect) specSelect.addEventListener("change", syncSummary);
       syncSummary();
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         statusEl.style.display = "none";
+
+        if (hpInput && hpInput.value.trim() !== "") {
+          return;
+        }
 
         if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
           statusEl.textContent = "Форма проверена локально. Чтобы заявки приходили на почту, вставьте свой URL Formspree в FORMSPREE_ENDPOINT.";
@@ -1288,11 +1351,10 @@
           modalSelect.dispatchEvent(new Event("change"));
         }
       }
-      if (specialistName) {
-        const commentEl = document.getElementById("modalComment");
-        if (commentEl && !commentEl.value.includes(specialistName)) {
-          commentEl.value = `Мастер: ${specialistName}`;
-        }
+      const modalSpec = document.getElementById("modalSpecialist");
+      if (modalSpec) {
+        modalSpec.value = specialistName || "";
+        modalSpec.dispatchEvent(new Event("change"));
       }
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -1305,6 +1367,11 @@
 
     document.getElementById("closeModalBtn").addEventListener("click", closeBookingModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeBookingModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeBookingModal();
+      }
+    });
 
     const burgerBtn = document.getElementById("burgerBtn");
     const drawer = document.getElementById("drawer");
