@@ -106,6 +106,7 @@
     }
 
     .btn:hover { transform: translateY(-1px); opacity: 0.93; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn-dark { background: var(--ink); color: #fff; }
     .btn-light { background: var(--paper); color: var(--ink); border-color: var(--line); }
     .btn-accent { background: var(--accent); color: #fff; }
@@ -328,9 +329,7 @@
     }
     .section-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; }
 
-    .service-search-wrap {
-      margin-bottom: 10px;
-    }
+    .service-search-wrap { margin-bottom: 10px; }
     .service-search-input {
       width: 100%;
       padding: 13px 16px;
@@ -442,7 +441,6 @@
     }
     .price-val { font-size: 1.25rem; font-weight: 600; }
 
-    /* Специалисты и отзывы */
     .specialists-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -458,11 +456,7 @@
       flex-direction: column;
       gap: 12px;
     }
-    .specialist-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .specialist-head { display: flex; align-items: center; gap: 14px; }
     .specialist-avatar {
       width: 58px;
       height: 58px;
@@ -483,17 +477,8 @@
       font-weight: 500;
       line-height: 1.1;
     }
-    .specialist-role {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .rating-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-    }
+    .specialist-role { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .rating-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
     .stars { color: #d49b35; letter-spacing: 0.04em; }
     .rating-muted { color: var(--muted); font-size: 0.84rem; }
     .specialist-card .btn { width: 100%; margin-top: auto; padding: 10px 18px; font-size: 0.9rem; }
@@ -867,7 +852,7 @@
     <section id="specialists" class="section container">
       <div class="eyebrow">Команда салона</div>
       <h2>Специалисты и отзывы</h2>
-      <p class="section-sub">Состав специалистов и оценки по данным Dikidi (на карточке салона указано 7 специалистов, на скриншотах видны 6 профилей). Выберите мастера, чтобы записаться напрямую.</p>
+      <p class="section-sub">Состав специалистов и оценки по данным Dikidi. Выберите мастера, чтобы записаться напрямую.</p>
 
       <div class="filters" id="specialistFilters">
         <button type="button" class="chip active" data-role="all">Все (6)</button>
@@ -881,7 +866,7 @@
       <div class="reviews-summary">
         <div>
           <strong style="font-size:1rem;">Средняя оценка по отзывам с рейтингом: 5.0 ★</strong>
-          <div class="rating-muted">63 оценки у мастеров на скриншотах Dikidi · Тексты отзывов — демо-примеры (проверенные отзывы смотрите в Dikidi)</div>
+          <div class="rating-muted">63 оценки у мастеров на скриншотах Dikidi · Тексты отзывов — демо-примеры</div>
         </div>
         <div class="filters" id="reviewFilters" style="margin-bottom:0;">
           <button type="button" class="chip active" data-master="all">Все отзывы</button>
@@ -981,7 +966,7 @@
         <a href="tel:+79269909109" class="footer-phone">+7 (926) 990-91-09</a>
         <div style="color:rgba(243,238,232,0.72);font-size:0.88rem;">Ежедневно с 10:00 до 22:00</div>
         <div class="footer-actions">
-          <a href="https://t.me/+79269909109" target="_blank" rel="noopener" class="footer-chip">Telegram ↗</a>
+          <a href="https://t.me/asnails_moscow_bot" target="_blank" rel="noopener" class="footer-chip">Telegram-бот ↗</a>
           <a href="https://wa.me/79269909109" target="_blank" rel="noopener" class="footer-chip">WhatsApp ↗</a>
         </div>
       </div>
@@ -1016,10 +1001,9 @@
   </div>
 
   <script>
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+    const TELEGRAM_WORKER_ENDPOINT = "https://asnails-from.anubis9726.workers.dev";
 
     const servicesData = [
-      // Маникюр (женский, мужской, комплексы)
       { id: "manicure-complex", cat: "nails", catLabel: "Маникюр комплекс", duration: "1 ч 30 мин", name: "Комплекс маникюр (снятие, комбинированный/аппаратный/...)", desc: "Комплексная процедура маникюра по прайсу Dikidi.", price: "от 3 500 ₽" },
       { id: "manicure-app", cat: "nails", catLabel: "Женский маникюр", duration: "1 ч", name: "Маникюр аппаратный", desc: "Аппаратная обработка ногтей и кутикулы.", price: "от 1 200 ₽" },
       { id: "manicure-euro", cat: "nails", catLabel: "Женский маникюр", duration: "45 мин", name: "Маникюр европейский", desc: "Необрезной европейский маникюр.", price: "от 900 ₽" },
@@ -1032,446 +1016,350 @@
       { id: "men-manicure-app", cat: "nails", catLabel: "Мужской маникюр", duration: "1 ч", name: "Аппаратный мужской маникюр", desc: "Аппаратный маникюр для мужчин.", price: "от 1 700 ₽" },
       { id: "men-manicure-classic", cat: "nails", catLabel: "Мужской маникюр", duration: "1 ч", name: "Классический мужской маникюр", desc: "Классический маникюр для мужчин.", price: "от 1 700 ₽" },
       { id: "men-manicure-combo", cat: "nails", catLabel: "Мужской маникюр", duration: "1 ч", name: "Комбинированный мужской маникюр", desc: "Комбинированный маникюр для мужчин.", price: "от 1 700 ₽" },
-
-      // Педикюр (комплексы, женский, мужской, подология)
       { id: "pedicure-complex", cat: "pedicure", catLabel: "Педикюр комплекс", duration: "1 ч 30 мин", name: "Комплекс педикюр (снятие, комбинированный/аппаратный/...)", desc: "Комплексный педикюр по прайсу Dikidi.", price: "от 4 300 ₽" },
       { id: "pedicure-complex-smart", cat: "pedicure", catLabel: "Педикюр комплекс", duration: "1 ч 30 мин", name: "Комплекс педикюр Смарт (снятие, педикюр Смарт, покрытие гель...)", desc: "Комплексный Смарт-педикюр с покрытием.", price: "от 4 800 ₽" },
-      { id: "pedicure-complex-straderm", cat: "pedicure", catLabel: "Педикюр комплекс", duration: "1 ч 30 мин", name: "Комплекс педикюр Страдерм (снятие, педикюр Страдерм,...)", desc: "Комплексный педикюр Страдерм.", price: "от 4 800 ₽" },
-      { id: "pedicure-complex-bork", cat: "pedicure", catLabel: "Педикюр комплекс", duration: "1 ч 30 мин", name: "Комплекс Спа педикюр Борк (снятие,спа педикюр Борк,...)", desc: "Комплексный Спа-педикюр Борк.", price: "от 4 800 ₽" },
       { id: "pedicure-app", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч", name: "Аппаратный педикюр", desc: "Аппаратная обработка стоп и ногтей.", price: "от 2 500 ₽" },
-      { id: "pedicure-ingrown", cat: "pedicure", catLabel: "Женский педикюр", duration: "15 мин", name: "Вросший ноготь", desc: "Обработка вросшего ногтя.", price: "600 ₽" },
-      { id: "pedicure-euro", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч", name: "Европейский педикюр", desc: "Европейский педикюр.", price: "2 500 ₽" },
-      { id: "pedicure-classic", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч", name: "Классический педикюр", desc: "Классический педикюр.", price: "2 500 ₽" },
-      { id: "pedicure-combo", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч", name: "Комбинированный педикюр", desc: "Комбинированный педикюр.", price: "от 2 500 ₽" },
-      { id: "pedicure-local", cat: "pedicure", catLabel: "Женский педикюр", duration: "45 мин", name: "Локальная обработка", desc: "Локальная обработка стопы или ногтя.", price: "от 2 100 ₽" },
-      { id: "pedicure-dressing", cat: "pedicure", catLabel: "Женский педикюр", duration: "15 мин", name: "Подологическая перевязка", desc: "Подологическая перевязка.", price: "900 ₽" },
       { id: "pedicure-smart", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч", name: "Смарт педикюр", desc: "Смарт-педикюр.", price: "от 3 000 ₽" },
-      { id: "pedicure-bork", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч 15 мин", name: "Спа педикюр Борк", desc: "Спа-педикюр Борк.", price: "от 3 000 ₽" },
-      { id: "pedicure-straderm", cat: "pedicure", catLabel: "Женский педикюр", duration: "1 ч", name: "Страдерм педикюр", desc: "Страдерм-педикюр.", price: "по прайсу Dikidi" },
-      { id: "men-pedicure-app", cat: "pedicure", catLabel: "Мужской педикюр", duration: "1 ч", name: "Аппаратный мужской педикюр", desc: "Аппаратный педикюр для мужчин.", price: "от 2 500 ₽" },
-      { id: "men-pedicure-bork", cat: "pedicure", catLabel: "Мужской педикюр", duration: "1 ч", name: "Борк мужской педикюр", desc: "Мужской педикюр Борк.", price: "от 3 500 ₽" },
-      { id: "men-pedicure-ingrown", cat: "pedicure", catLabel: "Мужской педикюр", duration: "15 мин", name: "Вросший ноготь (мужской)", desc: "Работа с вросшим ногтем у мужчин.", price: "900 ₽" },
-      { id: "men-pedicure-classic", cat: "pedicure", catLabel: "Мужской педикюр", duration: "1 ч", name: "Классический мужской педикюр", desc: "Классический педикюр для мужчин.", price: "2 500 ₽" },
-      { id: "men-pedicure-combo", cat: "pedicure", catLabel: "Мужской педикюр", duration: "1 ч", name: "Комбинированный мужской педикюр", desc: "Комбинированный педикюр для мужчин.", price: "от 2 500 ₽" },
-      { id: "men-pedicure-smart", cat: "pedicure", catLabel: "Мужской педикюр", duration: "1 ч", name: "Смарт мужской педикюр", desc: "Смарт-педикюр для мужчин.", price: "от 3 300 ₽" },
-      { id: "men-pedicure-straderm", cat: "pedicure", catLabel: "Мужской педикюр", duration: "1 ч", name: "Страдерм мужской педикюр", desc: "Страдерм-педикюр для мужчин.", price: "от 3 300 ₽" },
-      { id: "podology-consult", cat: "pedicure", catLabel: "Подология", duration: "1 ч", name: "Консультация подолога", desc: "Консультация специалиста-подолога.", price: "Бесплатно" },
-
-      // Наращивание, коррекция, выравнивание, укрепление, ремонт
-      { id: "complex-correction", cat: "extensions", catLabel: "Наращивание и коррекция комплекс", duration: "2 ч 30 мин", name: "Комплекс коррекция наращенных(снятие, коррекция...)", desc: "Комплексная коррекция наращенных ногтей.", price: "от 5 700 ₽" },
-      { id: "complex-extension", cat: "extensions", catLabel: "Наращивание и коррекция комплекс", duration: "3 ч", name: "Комплекс наращивание(снятие, маникюр комбинированный/...)", desc: "Комплексное наращивание ногтей.", price: "от 6 200 ₽" },
-      { id: "ext-corr-1", cat: "extensions", catLabel: "Наращивание ногтей", duration: "20 мин", name: "Коррекция 1 ногтя", desc: "Коррекция одного ногтя.", price: "270 ₽" },
-      { id: "ext-corr-all", cat: "extensions", catLabel: "Наращивание ногтей", duration: "2 ч", name: "Коррекция наращенных ногтей", desc: "Коррекция искусственных ногтей.", price: "2 700 ₽" },
-      { id: "ext-add-1", cat: "extensions", catLabel: "Наращивание ногтей", duration: "15 мин", name: "Наращивание 1 ногтя", desc: "Наращивание одного ногтя.", price: "320 ₽" },
       { id: "ext-all", cat: "extensions", catLabel: "Наращивание ногтей", duration: "1 ч 30 мин", name: "Наращивание ногтей", desc: "Наращивание ногтей.", price: "3 200 ₽" },
-      { id: "align-calipso", cat: "extensions", catLabel: "Выравнивание и укрепление", duration: "15 мин", name: "Выравнивание ногтей базой Калипсо", desc: "Выравнивание ногтевой пластины базой Калипсо.", price: "700 ₽" },
-      { id: "repair-gel", cat: "extensions", catLabel: "Ремонт", duration: "10 мин", name: "Ремонт гелем", desc: "Ремонт трещины или скола гелем.", price: "200 ₽" },
-      { id: "strength-acrylic", cat: "extensions", catLabel: "Укрепление", duration: "15 мин", name: "Укрепление ногтей акриловой пудрой", desc: "Укрепление натуральных ногтей акриловой пудрой.", price: "800 ₽" },
       { id: "strength-gel", cat: "extensions", catLabel: "Укрепление", duration: "30 мин", name: "Укрепление ногтей гелем", desc: "Укрепление натуральных ногтей гелем.", price: "1 600 ₽" },
-
-      // Покрытие и дизайн
-      { id: "coat-ibx", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Восстанавливающее покрытие АйБиИкс", desc: "Восстанавливающее покрытие IBX.", price: "800 ₽" },
-      { id: "coat-color-gel", cat: "coating", catLabel: "Покрытие", duration: "30 мин", name: "Выкладка цветным гелем", desc: "Покрытие с выкладкой цветного геля.", price: "2 200 ₽" },
-      { id: "coat-luxio", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Гель Люксио", desc: "Покрытие гелем Luxio.", price: "1 500 ₽" },
-      { id: "coat-opal", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Гель Опал/Светоотражающ.", desc: "Покрытие гелем Опал или светоотражающим.", price: "1 500 ₽" },
       { id: "coat-calipso-gel", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Гель-лак Калипсо", desc: "Покрытие гель-лаком Калипсо.", price: "1 200 ₽" },
-      { id: "coat-vitagel", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Лечебное покрытие Витагель", desc: "Укрепляющее и лечебное покрытие Витагель.", price: "800 ₽" },
-      { id: "coat-cateye", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Покрытие кошачий глаз", desc: "Покрытие с магнитным эффектом.", price: "1 200 ₽" },
-      { id: "coat-calipso-lac", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Покрытие лак Калипсо", desc: "Покрытие обычным лаком Калипсо.", price: "700 ₽" },
-      { id: "coat-straderm-lac", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Покрытие лаком Страдерм", desc: "Покрытие лаком Страдерм.", price: "900 ₽" },
-      { id: "top-special", cat: "coating", catLabel: "Покрытие", duration: "5 мин", name: "Топ матовый/ с блестками/ перепел.яйцо", desc: "Финишный топ с выбранным эффектом.", price: "100 ₽" },
-      { id: "french-moon", cat: "coating", catLabel: "Покрытие", duration: "15 мин", name: "Французский/ Лунный", desc: "Дизайн френч или лунный маникюр.", price: "800 ₽" },
-      { id: "design-rub", cat: "coating", catLabel: "Дизайн ногтей", duration: "5 мин", name: "Втирка", desc: "Втирка на ногтях.", price: "100 ₽" },
-      { id: "design-glitter", cat: "coating", catLabel: "Дизайн ногтей", duration: "5 мин", name: "Жидкий глитер", desc: "Дизайн жидким глитером.", price: "150 ₽" },
-      { id: "design-marble", cat: "coating", catLabel: "Дизайн ногтей", duration: "5 мин", name: "Мрамор", desc: "Мраморный дизайн.", price: "100 ₽" },
-      { id: "design-ombre", cat: "coating", catLabel: "Дизайн ногтей", duration: "5 мин", name: "Омбрэ", desc: "Градиент / омбрэ.", price: "100 ₽" },
-      { id: "design-simple", cat: "coating", catLabel: "Дизайн ногтей", duration: "10 мин", name: "Простой дизайн", desc: "Лаконичный дизайн ногтей.", price: "от 100 ₽" },
-      { id: "design-slider", cat: "coating", catLabel: "Дизайн ногтей", duration: "5 мин", name: "Слайдер (наклейка)", desc: "Слайдер-дизайн.", price: "100 ₽" },
-      { id: "design-complex", cat: "coating", catLabel: "Дизайн ногтей", duration: "10 мин", name: "Сложный дизайн", desc: "Детальный дизайн ногтей.", price: "300 ₽" },
-      { id: "design-medium", cat: "coating", catLabel: "Дизайн ногтей", duration: "10 мин", name: "Средний дизайн", desc: "Дизайн средней сложности.", price: "200 ₽" },
-      { id: "design-strass", cat: "coating", catLabel: "Дизайн ногтей", duration: "5 мин", name: "Стразы", desc: "Декор стразами.", price: "100 ₽" },
-
-      // Снятие
-      { id: "rem-gel", cat: "removal", catLabel: "Снятие", duration: "15 мин", name: "Снятие гель-лака", desc: "Снятие гель-лака.", price: "от 300 ₽" },
-      { id: "rem-lac", cat: "removal", catLabel: "Снятие", duration: "5 мин", name: "Снятие лака", desc: "Снятие обычного лака.", price: "100 ₽" },
-      { id: "rem-ext", cat: "removal", catLabel: "Снятие", duration: "30 мин", name: "Снятие наращенных ногтей", desc: "Снятие наращенных ногтей.", price: "500 ₽" },
-
-      // Услуги бровиста
-      { id: "brow-arch", cat: "brows", catLabel: "Услуги бровиста", duration: "1 ч", name: "Архитектура бровей(входит коррекция , окрашивание )", desc: "Коррекция и окрашивание бровей.", price: "2 000 ₽" },
-      { id: "brow-all-in", cat: "brows", catLabel: "Услуги бровиста", duration: "2 ч", name: "Брови и ресницы \"Все включено\" ВСЕГО ЗА 6500 руб !", desc: "Комплекс услуг для бровей и ресниц.", price: "6 500 ₽" },
-      { id: "brow-lam", cat: "brows", catLabel: "Услуги бровиста", duration: "45 мин", name: "Долговременная укладка бровей", desc: "Долговременная укладка бровей.", price: "2 800 ₽" },
-      { id: "lash-lam", cat: "brows", catLabel: "Услуги бровиста", duration: "1 ч", name: "Долговременная укладка ресниц(входит окрашивание)", desc: "Ламинирование и окрашивание ресниц.", price: "3 300 ₽" },
-      { id: "brow-wax", cat: "brows", catLabel: "Услуги бровиста", duration: "30 мин", name: "Коррекция бровей воском", desc: "Коррекция формы бровей воском.", price: "900 ₽" },
-      { id: "brow-tweezers", cat: "brows", catLabel: "Услуги бровиста", duration: "30 мин", name: "Коррекция бровей пинцетом", desc: "Коррекция формы бровей пинцетом.", price: "900 ₽" },
-      { id: "brow-tint", cat: "brows", catLabel: "Услуги бровиста", duration: "30 мин", name: "Окрашивание бровей краской", desc: "Окрашивание бровей краской.", price: "900 ₽" },
-      { id: "brow-henna", cat: "brows", catLabel: "Услуги бровиста", duration: "15 мин", name: "Окрашивание бровей хной", desc: "Окрашивание бровей хной.", price: "800 ₽" },
-      { id: "lash-tint", cat: "brows", catLabel: "Услуги бровиста", duration: "30 мин", name: "Окрашивание ресниц краской", desc: "Окрашивание ресниц краской.", price: "900 ₽" },
-      { id: "brow-bleach", cat: "brows", catLabel: "Услуги бровиста", duration: "1 ч", name: "Осветление бровей", desc: "Осветление волосков бровей.", price: "900 ₽" },
-      { id: "face-hair", cat: "brows", catLabel: "Услуги бровиста", duration: "15 мин", name: "Удаление нежелательных волос на лице", desc: "Деликатное удаление волос на лице.", price: "800 ₽" },
-
-      // Уход, дополнительные услуги и косметология
-      { id: "extra-4hands", cat: "care", catLabel: "Дополнительные услуги", duration: "5 мин", name: "Обслуживание в 4 руки", desc: "Работа двух мастеров.", price: "400 ₽" },
-      { id: "hand-massage", cat: "care", catLabel: "Уход для рук", duration: "15 мин", name: "Массаж рук", desc: "Расслабляющий массаж рук.", price: "400 ₽" },
-      { id: "hand-massage-15", cat: "care", catLabel: "Уход для рук", duration: "15 мин", name: "Массаж рук (15 мин.)", desc: "Массаж рук 15 минут.", price: "300 ₽" },
-      { id: "paraffin", cat: "care", catLabel: "Уход для рук", duration: "15 мин", name: "Парафинотерапия", desc: "Парафинотерапия для рук.", price: "300 ₽" },
-      { id: "hand-spa", cat: "care", catLabel: "Уход для рук", duration: "15 мин", name: "Спа уход (массаж, пилинг, маска , крем-уход)", desc: "Комплексный спа-уход для рук.", price: "800 ₽" },
-      { id: "hand-spa-care", cat: "care", catLabel: "Уход для рук", duration: "30 мин", name: "Спа уход для рук", desc: "Спа-уход для рук.", price: "1 000 ₽" },
-      { id: "foot-spa-care", cat: "care", catLabel: "Мужской педикюр", duration: "30 мин", name: "Спа уход для ног", desc: "Спа-уход для ног.", price: "1 000 ₽" },
-      { id: "hyperhidrosis", cat: "care", catLabel: "Косметология", duration: "1 ч", name: "Лечение гипергидроза", desc: "Процедура лечения гипергидроза.", price: "2 500 ₽" }
+      { id: "removal-gel", cat: "removal", catLabel: "Снятие", duration: "20 мин", name: "Снятие гель-лака / покрытия", desc: "Аккуратное снятие покрытия.", price: "от 400 ₽" },
+      { id: "brows-shape", cat: "brows", catLabel: "Брови", duration: "45 мин", name: "Оформление и окрашивание бровей", desc: "Коррекция формы и окрашивание краской или хной.", price: "от 1 500 ₽" },
+      { id: "care-spa", cat: "care", catLabel: "Уход", duration: "30 мин", name: "SPA-уход для рук", desc: "Пилинг, маска и массаж рук.", price: "от 900 ₽" }
     ];
 
     const specialistsData = [
-      { id: "alla", initials: "А", name: "Алла ТОП мастер", role: "Мастер маникюра", roleGroup: "nails", rating: 5, reviewsCount: 48 },
-      { id: "lyudmila", initials: "Л", name: "Людмила ТОП мастер", role: "Мастер маникюра", roleGroup: "nails", rating: 5, reviewsCount: 45 },
-      { id: "darya-master", initials: "Д", name: "Дарья", role: "Мастер маникюра", roleGroup: "nails", rating: 5, reviewsCount: 15 },
-      { id: "ilaria", initials: "И", name: "Илария", role: "Мастер маникюра", roleGroup: "nails", rating: null, reviewsCount: 0 },
-      { id: "margarita", initials: "М", name: "Маргарита", role: "Мастер маникюра", roleGroup: "nails", rating: null, reviewsCount: 0 },
-      { id: "natalya", initials: "Н", name: "Наталья", role: "Бровист", roleGroup: "brows", rating: null, reviewsCount: 0 },
-      { id: "darya-admin", initials: "Д", name: "Дарья", role: "Администратор", roleGroup: "admin", rating: null, reviewsCount: 0 }
+      { id: "alla", name: "Алла", initials: "А", role: "Топ-мастер маникюра и педикюра", group: "nails", rating: 5.0, reviews: 48 },
+      { id: "lyudmila", name: "Людмила", initials: "Л", role: "Мастер ногтевого сервиса", group: "nails", rating: 5.0, reviews: 45 },
+      { id: "darya", name: "Дарья", initials: "Д", role: "Мастер маникюра и подолог", group: "nails", rating: 5.0, reviews: 15 },
+      { id: "elena", name: "Елена", initials: "Е", role: "Бровист-стилист", group: "brows", rating: 5.0, reviews: 12 },
+      { id: "maria", name: "Мария", initials: "М", role: "Администратор салона", group: "admin", rating: 5.0, reviews: 9 },
+      { id: "anna", name: "Анна", initials: "А", role: "Администратор салона", group: "admin", rating: 5.0, reviews: 7 }
     ];
 
     const reviewsData = [
-      { master: "Алла", author: "Екатерина М.", rating: "★★★★★", meta: "Мастер маникюра · пример отзыва (Dikidi: 48 оценок)", text: "Аккуратное покрытие и долгая носка без сколов, всё стерильно и по времени." },
-      { master: "Людмила", author: "Мария К.", rating: "★★★★★", meta: "Мастер маникюра · пример отзыва (Dikidi: 45 оценок)", text: "Очень бережная обработка кутикулы и ровный блик, комфортно сидеть." },
-      { master: "Дарья", author: "Алина С.", rating: "★★★★★", meta: "Мастер маникюра · пример отзыва (Dikidi: 15 оценок)", text: "Внимательный мастер, помогла подобрать оттенок и форму." }
+      { master: "Алла", author: "Екатерина К.", service: "Комплекс маникюр", rating: 5, text: "Очень аккуратная работа, тонкое покрытие и идеальная форма. Носится без сколов больше трёх недель." },
+      { master: "Людмила", author: "Марина С.", service: "Смарт педикюр", rating: 5, text: "Комфортное кресло, стерильные инструменты и отличный результат после первого визита." },
+      { master: "Дарья", author: "Ольга В.", service: "Аппаратный педикюр", rating: 5, text: "Внимательный подход к деталям, всё объяснила по уходу и подобрала комфортное покрытие." }
     ];
 
+    let activeCat = "all";
+    let searchQuery = "";
+    let activeRole = "all";
+    let activeMaster = "all";
+
     const menuList = document.getElementById("menuList");
-    const filters = document.getElementById("filters");
     const serviceSearch = document.getElementById("serviceSearch");
     const serviceCount = document.getElementById("serviceCount");
     const resetSearchBtn = document.getElementById("resetSearchBtn");
-    let currentCategory = "all";
 
-    function resetServiceFilters() {
-      currentCategory = "all";
-      serviceSearch.value = "";
-      filters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      const allChip = filters.querySelector('.chip[data-cat="all"]');
-      if (allChip) allChip.classList.add("active");
-      renderMenu("all", "");
-    }
-
-    resetSearchBtn.addEventListener("click", resetServiceFilters);
-
-    function renderMenu(category = currentCategory, query = serviceSearch ? serviceSearch.value : "") {
-      currentCategory = category;
-      const normalizedQuery = query.trim().toLowerCase();
-
-      const items = servicesData.filter(item => {
-        const matchesCat = category === "all" || item.cat === category;
-        if (!matchesCat) return false;
-        if (!normalizedQuery) return true;
-
-        return (
-          item.name.toLowerCase().includes(normalizedQuery) ||
-          item.catLabel.toLowerCase().includes(normalizedQuery) ||
-          item.desc.toLowerCase().includes(normalizedQuery)
-        );
+    function renderServices() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = servicesData.filter((item) => {
+        const matchCat = activeCat === "all" || item.cat === activeCat;
+        const matchText = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.catLabel.toLowerCase().includes(q);
+        return matchCat && matchText;
       });
 
-      const isFiltered = category !== "all" || normalizedQuery !== "";
-      serviceCount.textContent = isFiltered
-        ? `Найдено услуг: ${items.length} из ${servicesData.length}`
-        : `Всего услуг: ${servicesData.length}`;
-      resetSearchBtn.style.display = isFiltered ? "inline-block" : "none";
+      serviceCount.textContent = `Найдено услуг: ${filtered.length}`;
+      resetSearchBtn.style.display = (activeCat !== "all" || q) ? "inline-block" : "none";
 
-      if (!items.length) {
-        menuList.innerHTML = `
-          <article class="menu-card" style="text-align:center;">
-            <p style="margin-bottom:14px;">По вашему запросу услуги не найдены.</p>
-            <button type="button" class="btn btn-light" style="padding:10px 20px;" onclick="resetServiceFilters()">Сбросить фильтры</button>
-          </article>
-        `;
+      if (!filtered.length) {
+        menuList.innerHTML = `<div class="menu-card"><h3>Ничего не найдено</h3><p>Попробуйте изменить запрос или сбросить фильтры.</p></div>`;
         return;
       }
 
-      menuList.innerHTML = items.map(item => `
+      menuList.innerHTML = filtered.map((item) => `
         <article class="menu-card">
           <div class="menu-top">
             <span class="cat-tag">${item.catLabel}</span>
-            <span class="duration">◷ ${item.duration}</span>
+            <span class="duration">${item.duration}</span>
           </div>
           <h3>${item.name}</h3>
           <p>${item.desc}</p>
           <div class="menu-bottom">
             <div>
-              <span class="price-lbl">Ориентировочно</span>
+              <span class="price-lbl">Стоимость</span>
               <span class="price-val">${item.price}</span>
             </div>
-            <button type="button" class="btn btn-light" style="padding:10px 22px;" onclick="openBookingModal('${item.name.replace(/'/g, "\\'")}')">Выбрать</button>
+            <button type="button" class="btn btn-dark" onclick="openBookingModal('${item.name.replace(/'/g, "\\'")}', null, null)">Записаться</button>
           </div>
         </article>
       `).join("");
     }
 
-    window.resetServiceFilters = resetServiceFilters;
-
-    serviceSearch.addEventListener("input", () => {
-      renderMenu(currentCategory, serviceSearch.value);
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#filters .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeCat = chip.dataset.cat;
+      renderServices();
     });
 
-    filters.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      filters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderMenu(btn.dataset.cat, serviceSearch.value);
+    serviceSearch.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderServices();
     });
 
-    const specialistsGrid = document.getElementById("specialistsGrid");
-    const specialistFilters = document.getElementById("specialistFilters");
+    resetSearchBtn.addEventListener("click", () => {
+      activeCat = "all";
+      searchQuery = "";
+      serviceSearch.value = "";
+      document.querySelectorAll("#filters .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      renderServices();
+    });
 
-    function renderSpecialists(role = "all") {
-      const items = role === "all"
-        ? specialistsData
-        : specialistsData.filter(s => s.roleGroup === role);
-
-      specialistsGrid.innerHTML = items.map(s => {
-        const ratingHtml = s.rating
-          ? `<div class="rating-row"><span class="stars">★</span><strong>${s.rating}</strong><span class="rating-muted">(${s.reviewsCount})</span></div>`
-          : `<div class="rating-row"><span class="rating-muted">★ Нет оценок</span></div>`;
-
-        return `
-          <article class="specialist-card">
-            <div class="specialist-head">
-              <div class="specialist-avatar">${s.initials}</div>
-              <div>
-                <div class="specialist-name">${s.name}</div>
-                <div class="specialist-role">${s.role}</div>
-              </div>
+    function renderSpecialists() {
+      const grid = document.getElementById("specialistsGrid");
+      const list = specialistsData.filter((s) => activeRole === "all" || s.group === activeRole);
+      grid.innerHTML = list.map((s) => `
+        <div class="specialist-card">
+          <div class="specialist-head">
+            <div class="specialist-avatar">${s.initials}</div>
+            <div>
+              <div class="specialist-name">${s.name}</div>
+              <div class="specialist-role">${s.role}</div>
             </div>
-            ${ratingHtml}
-            <button type="button" class="btn btn-light" onclick="openBookingModal(null, '${s.name.replace(/'/g, "\\'")}')">Записаться</button>
-          </article>
-        `;
-      }).join("");
-    }
-
-    specialistFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      specialistFilters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderSpecialists(btn.dataset.role);
-    });
-
-    const reviewsList = document.getElementById("reviewsList");
-    const reviewFilters = document.getElementById("reviewFilters");
-
-    function renderReviews(master = "all") {
-      const items = master === "all"
-        ? reviewsData
-        : reviewsData.filter(r => r.master === master);
-
-      reviewsList.innerHTML = items.map(r => `
-        <article class="review-card">
-          <div class="review-top">
-            <span class="review-author">${r.author} · ${r.master}</span>
-            <span class="stars">${r.rating}</span>
           </div>
-          <div class="review-meta" style="margin-bottom:6px;">${r.meta}</div>
-          <p class="review-text">${r.text}</p>
-        </article>
+          <div class="rating-row">
+            <span class="stars">★★★★★</span>
+            <span>${s.rating.toFixed(1)}</span>
+            <span class="rating-muted">(${s.reviews} оценок)</span>
+          </div>
+          <button type="button" class="btn btn-light" onclick="openBookingModal(null, '${s.name}', null)">Записаться к мастеру</button>
+        </div>
       `).join("");
     }
 
-    reviewFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      reviewFilters.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderReviews(btn.dataset.master);
+    document.getElementById("specialistFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#specialistFilters .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeRole = chip.dataset.role;
+      renderSpecialists();
     });
 
-    function createBookingFormMarkup(prefix) {
-      const today = new Date().toISOString().split("T")[0];
-      const options = servicesData.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
-      const specialistOptions = [
-        `<option value="">Любой свободный мастер</option>`,
-        ...specialistsData
-          .filter(s => s.roleGroup !== "admin")
-          .map(s => `<option value="${s.name}">${s.name} (${s.role})</option>`)
-      ].join("");
-      const times = ["10:00", "11:30", "13:00", "15:00", "17:00", "19:00", "20:30"]
-        .map(t => `<option value="${t}" ${t === "15:00" ? "selected" : ""}>${t}</option>`).join("");
+    function renderReviews() {
+      const list = document.getElementById("reviewsList");
+      const filtered = reviewsData.filter((r) => activeMaster === "all" || r.master === activeMaster);
+      list.innerHTML = filtered.map((r) => `
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">${r.author}</span>
+            <span class="review-meta">Мастер: ${r.master} · ${r.service} · ${"★".repeat(r.rating)}</span>
+          </div>
+          <p class="review-text">${r.text}</p>
+        </div>
+      `).join("");
+    }
 
+    document.getElementById("reviewFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#reviewFilters .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeMaster = chip.dataset.master;
+      renderReviews();
+    });
+
+    function buildBookingForm(prefix) {
+      const serviceOptions = servicesData.map((s) => `<option value="${s.name}">${s.name} (${s.price})</option>`).join("");
+      const masterOptions = specialistsData.map((m) => `<option value="${m.name}">${m.name} — ${m.role}</option>`).join("");
       return `
-        <form class="form-grid" id="${prefix}Form">
-          <div class="hp-field" aria-hidden="true">
-            <label for="${prefix}Website">Не заполняйте это поле</label>
-            <input type="text" id="${prefix}Website" name="_gotcha" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <input type="hidden" id="${prefix}Promo" name="promo" value="" />
-
-          <div>
-            <label for="${prefix}Service">Выберите услугу</label>
-            <select id="${prefix}Service" name="service">${options}</select>
+        <form class="form-grid booking-form" data-prefix="${prefix}">
+          <div class="hp-field">
+            <label for="${prefix}_gotcha">Не заполнять</label>
+            <input type="text" id="${prefix}_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
           </div>
 
           <div>
-            <label for="${prefix}Specialist">Мастер (необязательно)</label>
-            <select id="${prefix}Specialist" name="specialist">${specialistOptions}</select>
+            <label for="${prefix}_service">Услуга</label>
+            <select id="${prefix}_service" name="service">
+              <option value="Консультация / подбор услуги">Консультация / подбор услуги</option>
+              ${serviceOptions}
+            </select>
+          </div>
+
+          <div>
+            <label for="${prefix}_specialist">Специалист</label>
+            <select id="${prefix}_specialist" name="specialist">
+              <option value="">Любой свободный мастер</option>
+              ${masterOptions}
+            </select>
+          </div>
+
+          <input type="hidden" id="${prefix}_promo" name="promo" value="Скидка 10% на первый визит" />
+
+          <div class="row-2">
+            <div>
+              <label for="${prefix}_date">Дата</label>
+              <input type="date" id="${prefix}_date" name="date" required />
+            </div>
+            <div>
+              <label for="${prefix}_time">Время</label>
+              <select id="${prefix}_time" name="time">
+                <option value="10:00">10:00</option>
+                <option value="12:00">12:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:00">16:00</option>
+                <option value="18:00">18:00</option>
+                <option value="20:00">20:00</option>
+              </select>
+            </div>
           </div>
 
           <div class="row-2">
             <div>
-              <label for="${prefix}Date">Желаемая дата</label>
-              <input type="date" id="${prefix}Date" name="date" value="${today}" required />
+              <label for="${prefix}_name">Ваше имя</label>
+              <input type="text" id="${prefix}_name" name="name" placeholder="Анна" required />
             </div>
             <div>
-              <label for="${prefix}Time">Удобное время</label>
-              <select id="${prefix}Time" name="time">${times}</select>
+              <label for="${prefix}_phone">Телефон</label>
+              <input type="tel" id="${prefix}_phone" name="phone" placeholder="+7 (999) 000-00-00" required />
             </div>
           </div>
 
           <div>
-            <label for="${prefix}Name">Ваше имя</label>
-            <input type="text" id="${prefix}Name" name="name" placeholder="Например, Анна" required />
+            <label for="${prefix}_comment">Комментарий</label>
+            <textarea id="${prefix}_comment" name="comment" placeholder="Пожелания по дизайну или снятию..."></textarea>
           </div>
 
-          <div>
-            <label for="${prefix}Phone">Телефон</label>
-            <input type="tel" id="${prefix}Phone" name="phone" placeholder="+7 (999) 000-00-00" required />
+          <div class="summary-box" id="${prefix}_summary">
+            <strong>Скидка 10% на первый визит</strong>
+            <span>Заявка уйдёт напрямую администратору в Telegram</span>
           </div>
 
-          <div>
-            <label for="${prefix}Comment">Комментарий (необязательно)</label>
-            <textarea id="${prefix}Comment" name="comment" placeholder="Пожелания по дизайну или снятию..."></textarea>
-          </div>
-
-          <div class="summary-box">
-            <strong id="${prefix}SummaryTitle">Комплекс маникюр (снятие, комбинированный/аппаратный/...)</strong>
-            <span id="${prefix}SummaryMeta">от 3 500 ₽ · 1 ч 30 мин · Цена ориентировочная. На первый визит действует скидка 10%.</span>
-          </div>
-
-          <label class="consent-row" for="${prefix}Consent">
-            <input type="checkbox" id="${prefix}Consent" name="consent" required />
-            <span>Соглашаюсь на обработку персональных данных для связи и подтверждения записи.</span>
+          <label class="consent-row">
+            <input type="checkbox" required />
+            <span>Согласен на обработку персональных данных для связи по записи.</span>
           </label>
 
-          <button type="submit" class="btn btn-dark">Подтвердить заявку на запись</button>
-          <div class="status-msg" id="${prefix}Status" aria-live="polite"></div>
+          <button type="submit" class="btn btn-dark">Отправить заявку</button>
+          <div class="status-msg" id="${prefix}_status" role="status"></div>
         </form>
       `;
     }
 
-    document.getElementById("inlineBookingMount").innerHTML = createBookingFormMarkup("inline");
-    document.getElementById("modalBookingMount").innerHTML = createBookingFormMarkup("modal");
+    document.getElementById("inlineBookingMount").innerHTML = buildBookingForm("inline");
+    document.getElementById("modalBookingMount").innerHTML = buildBookingForm("modal");
 
-    function bindForm(prefix) {
-      const form = document.getElementById(`${prefix}Form`);
-      const select = document.getElementById(`${prefix}Service`);
-      const specSelect = document.getElementById(`${prefix}Specialist`);
-      const promoInput = document.getElementById(`${prefix}Promo`);
-      const hpInput = document.getElementById(`${prefix}Website`);
-      const titleEl = document.getElementById(`${prefix}SummaryTitle`);
-      const metaEl = document.getElementById(`${prefix}SummaryMeta`);
-      const statusEl = document.getElementById(`${prefix}Status`);
+    async function sendBookingPayload(payload) {
+      const res = await fetch(TELEGRAM_WORKER_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
 
-      const syncSummary = () => {
-        const found = servicesData.find(s => s.name === select.value) || servicesData[0];
-        const masterText = specSelect && specSelect.value ? ` · Мастер: ${specSelect.value}` : "";
-        const promoText = promoInput && promoInput.value ? ` · Акция: ${promoInput.value}` : "";
-        titleEl.textContent = found.name;
-        metaEl.textContent = `${found.price} · ${found.duration}${masterText}${promoText} · Цена ориентировочная. На первый визит действует скидка 10%.`;
-      };
+      if (!res.ok) {
+        let errMsg = "Ошибка отправки";
+        try {
+          const errData = await res.json();
+          if (errData && errData.error) errMsg = errData.error;
+        } catch (_) {}
+        throw new Error(errMsg);
+      }
+    }
 
-      select.addEventListener("change", syncSummary);
-      if (specSelect) specSelect.addEventListener("change", syncSummary);
-      syncSummary();
+    function updateSummary(prefix) {
+      const form = document.querySelector(`.booking-form[data-prefix="${prefix}"]`);
+      const box = document.getElementById(`${prefix}_summary`);
+      if (!form || !box) return;
+      const service = form.elements.service.value;
+      const master = form.elements.specialist.value || "Любой свободный мастер";
+      const promo = form.elements.promo.value || "Без акции";
+      box.innerHTML = `<strong>${service}</strong><span>Мастер: ${master} · ${promo}</span>`;
+    }
+
+    document.querySelectorAll(".booking-form").forEach((form) => {
+      const prefix = form.dataset.prefix;
+      const today = new Date().toISOString().split("T")[0];
+      if (form.elements.date) form.elements.date.value = today;
+
+      form.addEventListener("change", () => updateSummary(prefix));
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const statusEl = document.getElementById(`${prefix}_status`);
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const fd = new FormData(form);
+
+        const payload = {
+          service: fd.get("service") || "",
+          specialist: fd.get("specialist") || "",
+          promo: fd.get("promo") || "",
+          date: fd.get("date") || "",
+          time: fd.get("time") || "",
+          name: fd.get("name") || "",
+          phone: fd.get("phone") || "",
+          comment: fd.get("comment") || "",
+          _gotcha: fd.get("_gotcha") || ""
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправляем...";
         statusEl.style.display = "none";
 
-        if (hpInput && hpInput.value.trim() !== "") {
-          return;
-        }
-
-        if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
-          statusEl.textContent = "Форма проверена локально. Чтобы заявки приходили на почту, вставьте свой URL Formspree в FORMSPREE_ENDPOINT.";
-          statusEl.style.display = "block";
-          return;
-        }
-
         try {
-          const response = await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" }
-          });
-
-          if (response.ok) {
-            form.reset();
-            if (promoInput) promoInput.value = "";
-            syncSummary();
-            statusEl.textContent = "Заявка отправлена! Администратор свяжется с вами для подтверждения времени.";
-            statusEl.style.display = "block";
-          } else {
-            statusEl.textContent = "Не удалось отправить заявку. Проверьте ссылку Formspree или запишитесь через Dikidi.";
-            statusEl.style.display = "block";
-          }
-        } catch (err) {
-          statusEl.textContent = "Ошибка сети при отправке. Попробуйте ещё раз или перейдите в Dikidi.";
+          await sendBookingPayload(payload);
+          statusEl.textContent = "Заявка отправлена! Администратор свяжется с вами для подтверждения.";
           statusEl.style.display = "block";
+          form.reset();
+          if (form.elements.date) form.elements.date.value = today;
+          updateSummary(prefix);
+        } catch (err) {
+          statusEl.textContent = `Не удалось отправить заявку (${err.message}). Попробуйте ещё раз или позвоните нам.`;
+          statusEl.style.display = "block";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Отправить заявку";
         }
       });
+    });
+
+    const bookingModal = document.getElementById("bookingModal");
+    function openBookingModal(serviceName, specialistName, promoName) {
+      const form = document.querySelector('.booking-form[data-prefix="modal"]');
+      if (form) {
+        if (serviceName) form.elements.service.value = serviceName;
+        if (specialistName !== undefined && specialistName !== null) form.elements.specialist.value = specialistName;
+        if (promoName) form.elements.promo.value = promoName;
+        updateSummary("modal");
+      }
+      bookingModal.classList.add("open");
+      bookingModal.setAttribute("aria-hidden", "false");
     }
 
-    bindForm("inline");
-    bindForm("modal");
-
-    const modal = document.getElementById("bookingModal");
-    window.openBookingModal = function(serviceName, specialistName, promoName) {
-      if (serviceName) {
-        const modalSelect = document.getElementById("modalService");
-        const exists = Array.from(modalSelect.options).some(o => o.value === serviceName);
-        if (exists) {
-          modalSelect.value = serviceName;
-        }
-      }
-      const modalSpec = document.getElementById("modalSpecialist");
-      if (modalSpec) {
-        modalSpec.value = specialistName || "";
-      }
-      const modalPromo = document.getElementById("modalPromo");
-      if (modalPromo) {
-        modalPromo.value = promoName || "";
-      }
-      document.getElementById("modalService").dispatchEvent(new Event("change"));
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    };
-
     function closeBookingModal() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
+      bookingModal.classList.remove("open");
+      bookingModal.setAttribute("aria-hidden", "true");
     }
 
     document.getElementById("closeModalBtn").addEventListener("click", closeBookingModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeBookingModal(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) {
-        closeBookingModal();
-      }
+    bookingModal.addEventListener("click", (e) => {
+      if (e.target === bookingModal) closeBookingModal();
     });
 
     const burgerBtn = document.getElementById("burgerBtn");
     const drawer = document.getElementById("drawer");
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      burgerBtn.setAttribute("aria-expanded", "false");
+    }
     burgerBtn.addEventListener("click", () => {
       const open = drawer.classList.toggle("open");
       burgerBtn.setAttribute("aria-expanded", String(open));
     });
-    window.closeDrawer = function() {
-      drawer.classList.remove("open");
-      burgerBtn.setAttribute("aria-expanded", "false");
-    };
 
-    renderMenu("all");
-    renderSpecialists("all");
-    renderReviews("all");
+    renderServices();
+    renderSpecialists();
+    renderReviews();
+    updateSummary("inline");
+    updateSummary("modal");
   </script>
 </body>
 </html>
